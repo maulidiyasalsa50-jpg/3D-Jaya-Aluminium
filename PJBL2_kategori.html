@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Katalog Produk - 3D Jaya Mebel Aluminium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@500;600;700&family=Radio+Canada:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Radio Canada', sans-serif; }
+  h1, h2, h3, h4 { font-family: 'Radio Canada Big', sans-serif; }
+  body { background: #f8fafc; color: #0d2b4e; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; background: #fff; }
+
+  /* NAVBAR */
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 50px; }
+  .nav a { text-decoration: none; color: #334155; margin: 0 22px; font-size: 14px; }
+  .nav a.aktif { color: #2563eb; border-bottom: 2px solid #2563eb; padding-bottom: 3px; }
+  .profil { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .profil i { font-size: 22px; color: #0d2b4e; }
+
+  /*  HEADER KATALOG PRODUK */
+  .banner-katalog {
+    background: #2362a6;
+    color: #ffffff;
+    text-align: center;
+    padding: 24px 20px;
+    margin: 0 35px 24px;
+    border-top: 3px;
+    border-bottom: 3px;
+  }
+  .banner-katalog h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+  .banner-katalog p { font-size: 12.5px; color: #e2e8f0; }
+
+  /* PRNCARIAN & TOMBOL KATEGORI*/
+  .kontrol-katalog { padding: 0 75px; margin-bottom: 34px; }
+  .kotak-cari {
+    display: flex;
+    align-items: center;
+    border: 1px solid #94a3b8;
+    border-radius: 50px;
+    padding: 9px 20px;
+    margin-bottom: 18px;
+    background: #fff;
+  }
+  .kotak-cari i { color: #475569; font-size: 14px; margin-right: 12px; }
+  .kotak-cari input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13.5px;
+    color: #1e293b;
+  }
+
+  .baris-kategori {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-kat {
+    padding: 8px 22px;
+    border-radius: 50px;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  }
+  .btn-kat.aktif {
+    background: #3b6998;
+    color: #ffffff;
+    border-color: #3b6998;
+    font-weight: 600;
+  }
+
+  /*  GRID KATALOG  */
+  .area-produk { padding: 0 75px 50px; }
+  .grid-katalog {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .kartu-produk {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kartu-produk img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+  .kartu-produk h4 { font-size: 15.5px; margin-bottom: 6px; color: #0d2b4e; }
+  .kartu-produk p { font-size: 13px; color: #334155; line-height: 1.4; margin-bottom: 14px; }
+  .kartu-bawah { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: #1e293b; }
+   .kartu-bawah a {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #2662a8;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+  /*  FOOTER*/
+  .footer { background: #2662a8; color: #fff; margin: 10px 35px 0; }
+  .footer-atas { display: flex; justify-content: space-between; gap: 25px; padding: 35px 50px; border-bottom: 1px solid rgba(255,255,255,0.5); }
+  .f-kiri { flex: 1.2; min-width: 0; font-size: 13px; line-height: 1.6; }
+  .badge { width: 60px; height: 60px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-bottom: 12px; }
+  .f-kolom { flex: 1; min-width: 0; font-size: 13.5px; line-height: 2.4; }
+  .f-kolom i { width: 24px; }
+  .f-kolom a { color: #fff; }
+  .copyright { text-align: center; padding: 13px; font-size: 13px; font-weight: 600; }
+
+  /*LOGO */
+  .logo-img {
+  height: 40px;
+  width: auto;
+}
+
+.logo-footer-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+.btn-pill-custom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 22px;
+  border-radius: 999px;
+  border: 1px solid #94b0cf;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-pill-custom:hover {
+  border-color: #2662a8;
+  color: #2662a8;
+  background: #f0f6fc;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!--  NAVBAR -->
+  <header class="nav">
+     <img src="logo 3d jaya.jpeg" alt="Logo 3D Jaya" class="logo-img">
+    <nav>
+     <nav>
+  <a href="PJBL2_beranda.html">Beranda</a>
+  <a href="PJBL2_kategori.html" class="aktif">Kategori</a>
+  <a href="PJBL2_beranda.html#tentang">Tentang</a>
+  <a href="PJBL2_beranda.html#kontak">Kontak</a>
+</nav>
+    </nav>
+    <div class="profil"><i class="fa-solid fa-circle-user"></i><span>Profil</span></div>
+  </header>
+
+  <!--  BANNER KATALOG -->
+  <section class="banner-katalog">
+    <h1>Katalog Produk</h1>
+    <p>Temukan berbagai produk mebel aluminum berkualitas dari 3D Jaya Aluminum.</p>
+  </section>
+
+  <!--  PENCARIAN & TOMBOL KATEGORI -->
+  <section class="kontrol-katalog">
+    <div class="kotak-cari">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="inputCari" onkeyup="cariProduk()" placeholder="Cari Produk...">
+    </div>
+    <div class="baris-kategori">
+      <button class="btn-kat aktif" onclick="filterKategori('semua', this)">Semua Kategori</button>
+      <button class="btn-kat" onclick="filterKategori('lemari', this)">Lemari</button>
+      <button class="btn-kat" onclick="filterKategori('kitchen-set', this)">Kitchen Set</button>
+      <button class="btn-kat" onclick="filterKategori('pintu', this)">Pintu</button>
+      <button class="btn-kat" onclick="filterKategori('jendela', this)">Jendela</button>
+      <button class="btn-kat" onclick="filterKategori('rak', this)">Rak</button>
+     <a href="PJBL2_custom.html" class="btn-pill-custom">Custom</a>
+    </div>
+  </section>
+
+  <!-- DAFTAR PRODUK -->
+  <section class="area-produk">
+    <div class="grid-katalog">
+
+      <!-- BARIS 1 -->
+      <div class="kartu-produk" data-kategori="kitchen-set">
+        <div>
+          <img src="https://images.unsplash.com/photo-1556912173-3bb406ef7e77?w=500" alt="Kitchen Set Aluminum">
+          <h4>Kitchen Set Aluminum</h4>
+          <p>Tampilan modern, kuat, dan tahan lama</p>
+        </div>
+        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <a href="PJBL2_detailProduk.html" class="btn-arrow">
+        <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="kartu-produk" data-kategori="lemari">
+        <div>
+          <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=500" alt="Lemari Pakaian Aluminium">
+          <h4>Lemari Pakaian Aluminium</h4>
+          <p>Desain minimalis, fungsional, dan elegan</p>
+        </div>
+        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <a href="PJBL2_detailProduk.html" class="btn-arrow">
+        <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="kartu-produk" data-kategori="pintu">
+        <div>
+          <img src="https://images.unsplash.com/photo-1506377295352-e3154d43ea9e?w=500" alt="Pintu Aluminium">
+          <h4>Pintu Aluminium</h4>
+          <p>Aman, kuat, dan modern</p>
+        </div>
+        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <a href="PJBL2_detailProduk.html" class="btn-arrow">
+        <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <!-- BARIS 2 -->
+      <div class="kartu-produk" data-kategori="jendela">
+        <div>
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500" alt="Jendela Aluminum">
+          <h4>Jendela Aluminum</h4>
+          <p>Tampilan modern, kuat, dan tahan lama</p>
+        </div>
+        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <a href="PJBL2_detailProduk.html" class="btn-arrow">
+        <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="kartu-produk" data-kategori="rak">
+        <div>
+          <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=500" alt="Rak Aluminium">
+          <h4>Rak Aluminium</h4>
+          <p>Desain minimalis, fungsional, dan elegan</p>
+        </div>
+        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <a href="PJBL2_detailProduk.html" class="btn-arrow">
+        <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="kartu-produk" data-kategori="custom">
+        <div>
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500" alt="Meja Rias Aluminium">
+          <h4>Meja Rias Aluminium</h4>
+          <p>Aman, kuat, dan modern</p>
+        </div>
+        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <a href="PJBL2_detailProduk.html" class="btn-arrow">
+        <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <!-- BARIS 3 -->
+      <div class="kartu-produk" data-kategori="kitchen-set">
+        <div>
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500" alt="Kitchen Set Aluminum">
+          <h4>Kitchen Set Aluminum</h4>
+          <p>Tampilan modern, kuat, dan tahan lama</p>
+        </div>
+        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <a href="PJBL2_detailProduk.html" class="btn-arrow">
+        <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="kartu-produk" data-kategori="lemari">
+        <div>
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500" alt="Lemari Pakaian Aluminium">
+          <h4>Lemari Pakaian Aluminium</h4>
+          <p>Desain minimalis, fungsional, dan elegan</p>
+        </div>
+        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <a href="PJBL2_detailProduk.html" class="btn-arrow">
+        <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="kartu-produk" data-kategori="pintu">
+        <div>
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500" alt="Pintu Aluminium">
+          <h4>Pintu Aluminium</h4>
+          <p>Aman, kuat, dan modern</p>
+        </div>
+        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <a href="PJBL2_detailProduk.html" class="btn-arrow">
+        <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <!-- BARIS 4 -->
+      <div class="kartu-produk" data-kategori="jendela">
+        <div>
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500" alt="Jendela Aluminum">
+          <h4>Jendela Aluminum</h4>
+          <p>Tampilan modern, kuat, dan tahan lama</p>
+        </div>
+        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <a href="PJBL2_detailProduk.html" class="btn-arrow">
+        <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="kartu-produk" data-kategori="rak">
+        <div>
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500" alt="Rak Aluminium">
+          <h4>Rak Aluminium</h4>
+          <p>Desain minimalis, fungsional, dan elegan</p>
+        </div>
+        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <a href="PJBL2_detailProduk.html" class="btn-arrow">
+        <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="kartu-produk" data-kategori="custom">
+        <div>
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=500" alt="Meja Rias Aluminium">
+          <h4>Meja Rias Aluminium</h4>
+          <p>Aman, kuat, dan modern</p>
+        </div>
+        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <a href="PJBL2_detailProduk.html" class="btn-arrow">
+        <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!--  FOOTER -->
+  <footer class="footer">
+    <div class="footer-atas">
+      <div class="f-kiri">
+        <div class="badge">
+           <img src="logo 3d jaya.jpeg" alt="Logo 3D Jaya" class="logo-img">
+        </div>
+        <p>Menyediakan berbagai produk mebel aluminium berkualitas seperti lemari, kitchen set, pintu, dan produk custom sesuai kebutuhan pelanggan.</p>
+      </div>
+      <div class="f-kolom">
+        <p><i class="fa-solid fa-location-dot"></i> Malang, Jawa Timur</p>
+        <p><i class="fa-solid fa-phone"></i> +62 899-8154-842</p>
+        <p><i class="fa-regular fa-envelope"></i> <a href="mailto:info@3djayaaluminium.com">info@3djayaaluminium.com</a></p>
+      </div>
+      <div class="f-kolom">
+        <p><i class="fa-brands fa-instagram"></i> @3djayaaluminium</p>
+        <p><i class="fa-brands fa-tiktok"></i> @3djayaaluminium</p>
+        <p><i class="fa-brands fa-facebook-f"></i> @3djayaaluminium</p>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2026 3D Jaya Aluminium. All Rights Reserved.</div>
+  </footer>
+
+</div>
+<script>
+  function filterKategori(kategori, tombolKlik) {
+    //  Memindah warna biru ke tombol yang diklik
+    let semuaTombol = document.querySelectorAll('.btn-kat');
+    semuaTombol.forEach(btn => btn.classList.remove('aktif'));
+    tombolKlik.classList.add('aktif');
+
+    //  Tampilkan atau sembunyikan kartu sesuai kategori
+    let semuaKartu = document.querySelectorAll('.kartu-produk');
+    semuaKartu.forEach(kartu => {
+      if (kategori === 'semua' || kartu.getAttribute('data-kategori') === kategori) {
+        kartu.style.display = 'flex';
+      } else {
+        kartu.style.display = 'none';
+      }
+    });
+  }
+
+  function cariProduk() {
+    let kataKunci = document.getElementById('inputCari').value.toLowerCase();
+    let semuaKartu = document.querySelectorAll('.kartu-produk');
+
+    semuaKartu.forEach(kartu => {
+      let judul = kartu.querySelector('h4').innerText.toLowerCase();
+      if (judul.includes(kataKunci)) {
+        kartu.style.display = 'flex';
+      } else {
+        kartu.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>

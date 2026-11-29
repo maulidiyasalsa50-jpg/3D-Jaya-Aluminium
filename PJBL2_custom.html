@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan Produk Custom - 3D Jaya Mebel Aluminium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@500;600;700&family=Radio+Canada:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Radio Canada', sans-serif; }
+  h1, h2, h3, h4 { font-family: 'Radio Canada Big', sans-serif; }
+  body {
+    background: #f4f8fc;
+    color: #0d2b4e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+   /*  NAVBAR */
+/* Navbar */
+header {
+  background: #ffffff;
+  padding: 12px 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo-nav {
+  height: 42px;
+  object-fit: contain;
+}
+nav {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+nav a {
+  text-decoration: none;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 400;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid transparent;
+}
+nav a:hover,
+nav a.aktif {
+  color: #2662a8;
+  border-bottom: 1.5px solid #2662a8;
+}
+.profil a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 500;
+}
+.profil i {
+  font-size: 26px;
+  color: #0f294a;
+}
+
+/* Banner / Header Custom (samakan dengan banner biru Katalog Produk) */
+.hero-custom {
+  background: #2662a8;
+  color: #ffffff;
+  text-align: center;
+  padding: 36px 20px;
+}
+.hero-custom h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.hero-custom p {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Warna & ukuran teks form */
+.label-bagian,
+.grup-field label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+.kotak-upload p {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+.kotak-upload span,
+.info-upload {
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
+}
+.grup-field input,
+.grup-field select,
+.grup-field textarea {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #1e293b;
+}
+.btn-kirim-custom {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+  /* 3. KONTAINER UTAMA FORM CUSTOM */
+  .wadah-custom {
+    flex: 1;
+    max-width: 960px;
+    width: 100%;
+    margin: 40px auto 60px;
+    padding: 0 20px;
+  }
+
+  .kartu-form {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 36px 40px;
+    box-shadow: 0 4px 14px rgba(13, 43, 78, 0.06);
+  }
+
+  .grid-form {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 32px;
+  }
+
+  /* Kotak Upload Gambar Referensi (Kiri) */
+  .label-bagian {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0d2b4e;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .kotak-upload {
+    border: 2px dashed #7fa4cc;
+    background: #f0f6fc;
+    border-radius: 12px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .kotak-upload:hover {
+    background: #e4effb;
+    border-color: #2662a8;
+  }
+  .kotak-upload i {
+    font-size: 42px;
+    color: #2662a8;
+    margin-bottom: 12px;
+  }
+  .kotak-upload p {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0d2b4e;
+    margin-bottom: 4px;
+  }
+  .kotak-upload span {
+    font-size: 12px;
+    color: #475569;
+  }
+  .kotak-upload input[type="file"] {
+    display: none;
+  }
+
+  /* Preview Gambar yang Di-upload */
+  #previewGambar {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .info-upload {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.5;
+  }
+
+  /* Input Spesifikasi (Kanan) */
+  .grup-field { margin-bottom: 16px; }
+  .grup-field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0d2b4e;
+    margin-bottom: 6px;
+  }
+  .grup-field input,
+  .grup-field select,
+  .grup-field textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #94b0cf;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #1e293b;
+    outline: none;
+  }
+  .grup-field input:focus,
+  .grup-field select:focus,
+  .grup-field textarea:focus {
+    border-color: #2662a8;
+  }
+  .grup-field textarea {
+    resize: vertical;
+    min-height: 85px;
+  }
+
+  .baris-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .btn-kirim-custom {
+    width: 100%;
+    padding: 12px;
+    background: #2662a8;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.2s;
+  }
+  .btn-kirim-custom:hover { background: #1d4e87; }
+
+  /* 4. FOOTER (SAMA DENGAN HALAMAN LAIN) */
+  .footer { background: #2662a8; color: #fff; width: 100%; }
+  .footer-atas {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 25px;
+    padding: 35px 70px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  }
+  .f-kiri { text-align: left; font-size: 13px; line-height: 1.6; }
+  .badge {
+    width: 60px; height: 60px; background: #fff; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    margin: 0 0 12px 0; overflow: hidden;
+  }
+  .badge img { width: 44px; height: 44px; object-fit: contain; }
+  .f-kolom { font-size: 13.5px; line-height: 2.4; }
+  .f-kolom p { display: flex; align-items: center; gap: 10px; }
+  .f-kolom i { width: 24px; }
+  .f-kolom a { color: #fff; text-decoration: none; }
+  .copyright { text-align: center; padding: 13px; font-size: 13px; font-weight: 600; }
+
+  @media (max-width: 768px) {
+    header { padding: 14px 20px; }
+    .grid-form { grid-template-columns: 1fr; }
+    .baris-2 { grid-template-columns: 1fr; }
+    .footer-atas { grid-template-columns: 1fr; padding: 30px 25px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. NAVBAR -->
+ <header>
+  <a href="PJBL2_beranda.html">
+    <img src="logo 3d jaya.jpeg" alt="Logo 3D Jaya" class="logo-nav">
+  </a>
+  <nav>
+    <a href="PJBL2_beranda.html">Beranda</a>
+    <a href="PJBL2_kategori.html">Kategori</a>
+    <a href="PJBL2_beranda.html#tentang">Tentang</a>
+    <a href="PJBL2_beranda.html#kontak">Kontak</a>
+  </nav>
+  <div class="profil">
+    <a href="login.html">
+      <i class="fa-solid fa-circle-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</header>
+
+  
+
+  <!-- 3. FORM UPLOAD REFERENSI & SPESIFIKASI -->
+  <main class="wadah-custom">
+    <div class="kartu-form">
+      <form onsubmit="kirimPermintaan(event)">
+        <div class="grid-form">
+
+          <!-- Kolom Kiri: Upload Gambar Referensi -->
+          <div>
+            <span class="label-bagian">1. Unggah Gambar Referensi *</span>
+            <label for="inputGambar" class="kotak-upload" id="kotakUpload">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <p>Klik untuk pilih gambar referensi</p>
+              <span>Format JPG, PNG, atau JPEG (Maks. 5MB)</span>
+              <img id="previewGambar" alt="Preview Gambar Referensi">
+              <input type="file" id="inputGambar" accept="image/*" required onchange="tampilkanPreview(event)">
+            </label>
+            <p class="info-upload">
+              *Anda bisa mengunggah foto desain dari internet, sketsa gambar tangan, atau foto sudut ruangan yang akan dipasang mebel.
+            </p>
+          </div>
+
+          <!-- Kolom Kanan: Data & Detail Ukuran -->
+          <div>
+            <span class="label-bagian">2. Detail Pesanan Custom</span>
+
+            <div class="baris-2">
+              <div class="grup-field">
+                <label>Nama Lengkap</label>
+                <input type="text" placeholder="Masukkan nama Anda" required>
+              </div>
+              <div class="grup-field">
+                <label>Nomor WhatsApp</label>
+                <input type="tel" placeholder="08xxxxxxxxxx" required>
+              </div>
+            </div>
+
+            <div class="baris-2">
+              <div class="grup-field">
+                <label>Jenis Produk</label>
+                <select required>
+                  <option value="">-- Pilih Jenis --</option>
+                  <option value="Lemari">Lemari Aluminium</option>
+                  <option value="Kitchen Set">Kitchen Set</option>
+                  <option value="Pintu / Jendela">Pintu / Jendela</option>
+                  <option value="Etalase / Rak">Etalase / Rak</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div class="grup-field">
+                <label>Perkiraan Ukuran (P x L x T)</label>
+                <input type="text" placeholder="Contoh: 200 x 60 x 210 cm" required>
+              </div>
+            </div>
+
+            <div class="grup-field">
+              <label>Catatan Tambahan (Warna, Jumlah Pintu/Rak, dll.)</label>
+              <textarea placeholder="Tuliskan detail warna rangka, jenis kaca/ACP, atau permintaan khusus lainnya..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-kirim-custom">
+              <i class="fa-solid fa-paper-plane"></i> Kirim Permintaan Custom
+            </button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- 4. FOOTER -->
+  <footer class="footer">
+    <div class="footer-atas">
+      <div class="f-kiri">
+        <div class="badge">
+          <img src="logo 3d jaya.jpeg" alt="3D Jaya Aluminium">
+        </div>
+        <p>Menyediakan berbagai produk mebel aluminium berkualitas seperti lemari, kitchen set, pintu, dan produk custom sesuai kebutuhan pelanggan.</p>
+      </div>
+      <div class="f-kolom">
+        <p><i class="fa-solid fa-location-dot"></i> Malang, Jawa Timur</p>
+        <p><i class="fa-solid fa-phone"></i> +62 899-8154-842</p>
+        <p><i class="fa-regular fa-envelope"></i> <a href="mailto:info@3djayaaluminium.com">info@3djayaaluminium.com</a></p>
+      </div>
+      <div class="f-kolom">
+        <p><i class="fa-brands fa-instagram"></i> @3djayaaluminium</p>
+        <p><i class="fa-brands fa-tiktok"></i> @3djayaaluminium</p>
+        <p><i class="fa-brands fa-facebook-f"></i> @3djayaaluminium</p>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2026 3D Jaya Aluminium. All Rights Reserved.</div>
+  </footer>
+
+<script>
+  function tampilkanPreview(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const preview = document.getElementById('previewGambar');
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = 'block';
+    }
+  }
+
+  function kirimPermintaan(event) {
+    event.preventDefault();
+    alert('Terima kasih! Gambar referensi dan detail pesanan custom Anda telah diterima. Tim 3D Jaya Aluminium akan segera menghubungi Anda.');
+  }
+</script>
+</body>
+</html>

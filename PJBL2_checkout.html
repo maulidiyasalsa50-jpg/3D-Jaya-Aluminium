@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - 3D Jaya Mebel Aluminium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@500;600;700&family=Radio+Canada:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Radio Canada', sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Radio Canada Big', sans-serif;
+  }
+  body {
+    background: #f8fafc;
+    color: #0d2b4e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 1. NAVBAR */
+  header {
+    background: #ffffff;
+    padding: 12px 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo-nav {
+    height: 42px;
+    object-fit: contain;
+  }
+  nav {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+  }
+  nav a {
+    text-decoration: none;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 400;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid transparent;
+  }
+  nav a:hover,
+  nav a.aktif {
+    color: #2662a8;
+    border-bottom: 1.5px solid #2662a8;
+  }
+  .kanan-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .ikon-aksi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ikon-aksi a {
+    color: #0f294a;
+    font-size: 17px;
+    text-decoration: none;
+  }
+  .ikon-aksi a:hover {
+    color: #2662a8;
+  }
+  .profil a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .profil i {
+    font-size: 26px;
+    color: #0f294a;
+  }
+
+  /* 2. BANNER JUDUL */
+  .banner-checkout {
+    background: #2662a8;
+    color: #ffffff;
+    padding: 24px 70px;
+  }
+  .banner-checkout h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .banner-checkout p {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* 3. KONTEN UTAMA CHECKOUT */
+  .wadah-checkout {
+    flex: 1;
+    max-width: 1220px;
+    width: 100%;
+    margin: 34px auto 55px;
+    padding: 0 70px;
+  }
+
+  .grid-checkout {
+    display: grid;
+    grid-template-columns: 1.75fr 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  .kolom-kiri {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Kartu dengan Header Biru */
+  .kartu-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .header-kartu {
+    background: #336399;
+    color: #ffffff;
+    padding: 13px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .header-kartu i {
+    font-size: 18px;
+  }
+  .isi-kartu {
+    padding: 20px 24px;
+  }
+
+  /* Produk yang Dipesan */
+  .item-pesanan {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .produk-kiri {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .produk-kiri img {
+    width: 105px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .produk-kiri h4 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0d2b4e;
+    margin-bottom: 4px;
+  }
+  .produk-kiri p {
+    font-size: 12.5px;
+    color: #475569;
+    line-height: 1.5;
+  }
+
+  .produk-kanan {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .kontrol-jumlah {
+    display: flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 4px 8px;
+    gap: 10px;
+    font-size: 13px;
+    background: #f8fafc;
+  }
+  .kontrol-jumlah button {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: #cbd5e1;
+    color: #334155;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .kontrol-jumlah button:hover {
+    background: #2662a8;
+    color: #ffffff;
+  }
+  .harga-item {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0d2b4e;
+  }
+  .btn-hapus {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .btn-hapus:hover {
+    border-color: #dc2626;
+    color: #dc2626;
+  }
+
+  /* Form Data Penerima */
+  .baris-input-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 16px;
+  }
+  .baris-input-2:last-child {
+    margin-bottom: 0;
+  }
+  .grup-input {
+    margin-bottom: 16px;
+  }
+  .baris-input-2 .grup-input {
+    margin-bottom: 0;
+  }
+  .grup-input label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0d2b4e;
+    margin-bottom: 6px;
+  }
+  .grup-input input,
+  .grup-input textarea {
+    width: 100%;
+    padding: 9px 14px;
+    border: 1px solid #94b0cf;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1e293b;
+    outline: none;
+  }
+  .grup-input input:focus,
+  .grup-input textarea:focus {
+    border-color: #2662a8;
+  }
+  .grup-input textarea {
+    resize: vertical;
+    min-height: 74px;
+  }
+
+  /* Kolom Kanan: Ringkasan & Metode Pembayaran */
+  .kolom-kanan {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .baris-ringkasan {
+    display: grid;
+    grid-template-columns: 135px 1fr;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0d2b4e;
+    margin-bottom: 10px;
+  }
+  .garis-pemisah {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    margin: 14px 0;
+  }
+  .baris-total {
+    display: grid;
+    grid-template-columns: 135px 1fr;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0d2b4e;
+  }
+
+  .judul-metode {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0d2b4e;
+    margin-bottom: 14px;
+  }
+  .daftar-metode {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .opsi-bayar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0d2b4e;
+  }
+  .opsi-bayar input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #336399;
+    cursor: pointer;
+  }
+  .opsi-bayar i {
+    width: 22px;
+    text-align: center;
+    font-size: 16px;
+    color: #336399;
+  }
+
+  .btn-buat-pesanan {
+    width: 100%;
+    padding: 12px 20px;
+    background: #3d6fa8;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(13, 43, 78, 0.15);
+    transition: background 0.2s;
+  }
+  .btn-buat-pesanan:hover {
+    background: #2662a8;
+  }
+
+  /* 4. FOOTER */
+  .footer {
+    background: #2662a8;
+    color: #ffffff;
+    width: 100%;
+  }
+  .footer-atas {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 25px;
+    padding: 35px 70px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  }
+  .f-kiri {
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .badge {
+    width: 60px;
+    height: 60px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 0 12px 0;
+    overflow: hidden;
+  }
+  .badge img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+  .f-kolom {
+    font-size: 13.5px;
+    line-height: 2.4;
+  }
+  .f-kolom p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .f-kolom i {
+    width: 24px;
+  }
+  .f-kolom a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .copyright {
+    text-align: center;
+    padding: 13px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 960px) {
+    header, .banner-checkout, .wadah-checkout, .footer-atas {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .grid-checkout, .baris-input-2, .footer-atas {
+      grid-template-columns: 1fr;
+    }
+    .item-pesanan {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  /* POP-UP NOTIFIKASI */
+.overlay-notif {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.overlay-notif.tampil {
+  display: flex;
+}
+.modal-notif {
+  background: #ffffff;
+  width: 100%;
+  max-width: 520px;
+ 
+  border-radius: 14px;
+  padding: 20px 26px 26px;
+  box-shadow: 0 12px 30px rgba(13, 43, 78, 0.2);
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.header-notif {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #cbd5e1;
+}
+.ikon-kiri-notif {
+  font-size: 20px;
+  color: #0d2b4e;
+}
+.header-notif h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #0d2b4e;
+}
+.btn-tutup-notif {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #475569;
+  cursor: pointer;
+}
+.btn-tutup-notif:hover {
+  color: #0d2b4e;
+}
+
+.daftar-notif {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.item-notif {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #eff5fb;
+  border: 1px solid #94b0cf;
+  border-radius: 10px;
+  padding: 12px 20px;
+}
+.item-notif i {
+  font-size: 22px;
+  color: #0d2b4e;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.teks-notif h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0d2b4e;
+  margin-bottom: 2px;
+}
+.teks-notif p {
+  font-size: 12px;
+  color: #1e293b;
+  margin-bottom: 3px;
+}
+.teks-notif span {
+  font-size: 10.5px;
+  color: #475569;
+  display: block;
+}
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <a href="PJBL2_beranda.html">
+      <img src="logo 3d jaya.jpeg" alt="Logo 3D Jaya" class="logo-nav">
+    </a>
+    <nav>
+      <a href="PJBL2_beranda.html">Beranda</a>
+      <a href="PJBL2_kategori.html">Kategori</a>
+      <a href="PJBL2_beranda.html#tentang">Tentang</a>
+      <a href="PJBL2_beranda.html#kontak">Kontak</a>
+    </nav>
+    <div class="kanan-nav">
+      <div class="ikon-aksi">
+        <a href="PJBL2_keranjang.html" title="Keranjang Belanja"><i class="fa-solid fa-cart-shopping"></i></a>
+        <a href="#" title="Notifikasi" onclick="bukaNotif(event)"><i class="fa-solid fa-bell"></i></a>
+      </div>
+      <div class="profil">
+        <a href="login.html">
+          <i class="fa-solid fa-circle-user"></i>
+          <span>Profil</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER JUDUL -->
+  <section class="banner-checkout">
+    <h1>Checkout</h1>
+    <p>Lengkapi data pesanan Anda dengan benar.</p>
+  </section>
+
+  <!-- KONTEN CHECKOUT -->
+  <main class="wadah-checkout">
+    <form class="grid-checkout" onsubmit="konfirmasiPesanan(event)">
+
+      <!-- KOLOM KIRI -->
+      <div class="kolom-kiri">
+
+        <!-- PRODUK YANG DIPESAN -->
+        <div class="kartu-box">
+          <div class="header-kartu">
+            <i class="fa-solid fa-cube"></i>
+            <span>Produk yang Dipesan</span>
+          </div>
+          <div class="isi-kartu">
+            <div class="item-pesanan">
+              <div class="produk-kiri">
+                <img src="kitchenset2.jpeg" alt="Kitchen Set Aluminum">
+                <div>
+                  <h4>Kitchen Set Aluminum</h4>
+                  <p>Ukuran: Custom<br>Warna: Abu Abu</p>
+                </div>
+              </div>
+              <div class="produk-kanan">
+                <div class="kontrol-jumlah">
+                  <button type="button" aria-label="Kurangi">-</button>
+                  <span>1</span>
+                  <button type="button" aria-label="Tambah">+</button>
+                </div>
+                <span class="harga-item">Rp. xxx.xxx</span>
+                <button type="button" class="btn-hapus" title="Hapus produk"><i class="fa-solid fa-trash-can"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DATA PENERIMA -->
+        <div class="kartu-box">
+          <div class="header-kartu">
+            <i class="fa-solid fa-user"></i>
+            <span>Data Penerima</span>
+          </div>
+          <div class="isi-kartu">
+            <div class="baris-input-2">
+              <div class="grup-input">
+                <label>Nama Lengkap</label>
+                <input type="text" placeholder="Masukkan nama lengkap" required>
+              </div>
+              <div class="grup-input">
+                <label>Nomor HP</label>
+                <input type="tel" placeholder="08xxxxxxxxxx" required>
+              </div>
+            </div>
+
+            <div class="grup-input">
+              <label><i class="fa-solid fa-location-dot" style="color: #2662a8;"></i> Alamat Pengiriman</label>
+              <textarea placeholder="Masukkan alamat lengkap [ provinsi, kota, kecamatan, detail alamat ]" required></textarea>
+            </div>
+
+            <div class="baris-input-2">
+              <div class="grup-input">
+                <label>Kode Pos</label>
+                <input type="text" placeholder="Contoh: 0123456" required>
+              </div>
+              <div class="grup-input">
+                <label>Catatan pesanan ( opsional )</label>
+                <input type="text" placeholder="Tambahkan catatan jika ada..">
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- KOLOM KANAN -->
+      <div class="kolom-kanan">
+        <div class="kartu-box">
+          <div class="header-kartu">
+            <i class="fa-regular fa-file-lines"></i>
+            <span>Ringkasan Pesanan</span>
+          </div>
+          <div class="isi-kartu">
+            <div class="baris-ringkasan">
+              <span>Subtotal Produk</span>
+              <span>: Rp. xxx.xxxx</span>
+            </div>
+            <div class="baris-ringkasan">
+              <span>Ongkos Kirim</span>
+              <span>: Rp. xxx.xxxx</span>
+            </div>
+
+            <hr class="garis-pemisah">
+
+            <div class="baris-total">
+              <span>Total Pembayaran</span>
+              <span>: Rp. xxx.xxx</span>
+            </div>
+
+            <hr class="garis-pemisah">
+
+            <div class="judul-metode">
+              <i class="fa-solid fa-wallet" style="color: #2662a8;"></i>
+              <span>Metode Pembayaran</span>
+            </div>
+
+            <div class="daftar-metode">
+              <label class="opsi-bayar">
+                <input type="radio" name="metode_bayar" value="Transfer Bank" checked>
+                <i class="fa-solid fa-building-columns"></i>
+                <span>Transfer Bank</span>
+              </label>
+              <label class="opsi-bayar">
+                <input type="radio" name="metode_bayar" value="QRIS">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>QRIS</span>
+              </label>
+              <label class="opsi-bayar">
+                <input type="radio" name="metode_bayar" value="COD">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <span>COD ( Bayar di Tempat )</span>
+              </label>
+              <label class="opsi-bayar">
+                <input type="radio" name="metode_bayar" value="E-Wallet">
+                <i class="fa-solid fa-wallet"></i>
+                <span>E-Wallet (DANA, OVO, GoPay, dll)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-buat-pesanan">Buat Pesanan</button>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-atas">
+      <div class="f-kiri">
+        <div class="badge">
+          <img src="logo 3d jaya.jpeg" alt="3D Jaya Aluminium">
+        </div>
+        <p>Menyediakan berbagai produk mebel aluminium berkualitas seperti lemari, kitchen set, pintu, dan produk custom sesuai kebutuhan pelanggan.</p>
+      </div>
+      <div class="f-kolom">
+        <p><i class="fa-solid fa-location-dot"></i> Malang, Jawa Timur</p>
+        <p><i class="fa-solid fa-phone"></i> +62 899-8154-842</p>
+        <p><i class="fa-regular fa-envelope"></i> <a href="mailto:info@3djayaaluminium.com">info@3djayaaluminium.com</a></p>
+      </div>
+      <div class="f-kolom">
+        <p><i class="fa-brands fa-instagram"></i> @3djayaaluminium</p>
+        <p><i class="fa-brands fa-tiktok"></i> @3djayaaluminium</p>
+        <p><i class="fa-brands fa-facebook-f"></i> @3djayaaluminium</p>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2026 3D Jaya Aluminium. All Rights Reserved.</div>
+  </footer>
+
+<script>
+  function konfirmasiPesanan(event) {
+    event.preventDefault();
+    alert('Pesanan Anda berhasil dibuat! Terima kasih telah berbelanja di 3D Jaya Aluminium.');
+  }
+</script>
+<!-- POP-UP NOTIFIKASI -->
+<div class="overlay-notif" id="overlayNotif" onclick="tutupLuarNotif(event)">
+  <div class="modal-notif">
+    <div class="header-notif">
+      <i class="fa-regular fa-bell ikon-kiri-notif"></i>
+      <h3>Notifikasi</h3>
+      <button type="button" class="btn-tutup-notif" onclick="tutupNotif()" aria-label="Tutup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="daftar-notif">
+      <div class="item-notif">
+        <i class="fa-solid fa-truck"></i>
+        <div class="teks-notif">
+          <h4>Pesanan Dikirim</h4>
+          <p>Pesanan Kitchen Set Aluminium sedang dikirim.</p>
+          <span>26 September 2026, 09.43</span>
+        </div>
+      </div>
+
+      <div class="item-notif">
+        <i class="fa-regular fa-circle-check"></i>
+        <div class="teks-notif">
+          <h4>Pesanan Selesai</h4>
+          <p>Pesanan Lemari Pakaian Aluminium telah selesai.</p>
+          <span>30 September 2026, 15.30</span>
+        </div>
+      </div>
+
+      <div class="item-notif">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <div class="teks-notif">
+          <h4>Pesanan Diproses</h4>
+          <p>Pesanan custom Anda sedang diproses oleh tim produksi.</p>
+          <span>26 Oktober 2026, 10.20</span>
+        </div>
+      </div>
+
+      <div class="item-notif">
+        <i class="fa-solid fa-bullhorn"></i>
+        <div class="teks-notif">
+          <h4>Informasi Produk</h4>
+          <p>Produk terbaru dari kami kini tersedia di katalog.</p>
+          <span>15 November 2026, 02.37</span>
+        </div>
+      </div>
+
+      <div class="item-notif">
+        <i class="fa-solid fa-certificate"></i>
+        <div class="teks-notif">
+          <h4>Promo Spesial</h4>
+          <p>Dapatkan diskon 10% untuk pemesanan custom bulan ini.</p>
+          <span>03 Desember 2026, 16.55</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  function bukaNotif(event) {
+    event.preventDefault();
+    document.getElementById('overlayNotif').classList.add('tampil');
+  }
+
+  function tutupNotif() {
+    document.getElementById('overlayNotif').classList.remove('tampil');
+  }
+
+  function tutupLuarNotif(event) {
+    if (event.target.id === 'overlayNotif') {
+      tutupNotif();
+    }
+  }
+</script>
+</body>
+</html>
