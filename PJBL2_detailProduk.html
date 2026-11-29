@@ -9,10 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@500;600;700&family=Radio+Canada:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Radio Canada', sans-serif; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Radio Canada', sans-serif; }
   h1, h2, h3, h4 { font-family: 'Radio Canada Big', sans-serif; }
   body { background: #f8fafc; color: #0d2b4e; }
-  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; background: #ffffff; }
+  .wrap { width: 100%; max-width: none; margin: 0 auto; background: #ffffff; }
 
   /*  NAVBAR */
   .nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 50px; }
@@ -20,7 +20,7 @@
   .nav a.aktif { color: #2563eb; border-bottom: 2px solid #2563eb; padding-bottom: 3px; }
   .profil { display: flex; align-items: center; gap: 8px; font-size: 14px; }
   .profil i { font-size: 22px; color: #0d2b4e; }
-  .garis-nav { border: none; border-top: 1px solid #bfdbfe; margin: 0 35px 30px; }
+  .garis-nav { border: none; border-top: 1px solid #bfdbfe; margin: 0 0 30px; }
 
   /*  DETAIL PRODUK ATAS */
   .detail-atas {
@@ -303,7 +303,6 @@
   cursor: pointer;
 }
 
-
    /* FOOTER */
 .footer { 
   background: #2662a8; 
@@ -320,7 +319,7 @@
 }
 
 .f-kiri { 
-  text-align: left; /* Rata kiri di pojok kiri atas */
+  text-align: left;
   font-size: 13px; 
   line-height: 1.6; 
 }
@@ -426,14 +425,14 @@
     <!-- Kolom Kiri: Gambar & Spesifikasi -->
     <div>
       <div class="foto-utama-wrap">
-        <img id="fotoUtama" src="https://images.unsplash.com/photo-1556912173-3bb406ef7e77?w=800" alt="Kitchen Set Aluminum">
+        <img id="fotoUtama" src="kitchenset2.jpeg" alt="Kitchen Set Aluminum">
       </div>
 
       <div class="galeri-thumb-row">
         <div class="thumb-list">
-          <img class="thumb-item aktif-thumb" src="https://images.unsplash.com/photo-1556912173-3bb406ef7e77?w=500" alt="Thumbnail 1" onclick="gantiFoto(this)">
-          <img class="thumb-item" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500" alt="Thumbnail 2" onclick="gantiFoto(this)">
-          <img class="thumb-item" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500" alt="Thumbnail 3" onclick="gantiFoto(this)">
+          <img class="thumb-item aktif-thumb" src="29.jpeg" alt="Thumbnail 1" onclick="gantiFoto(this)">
+          <img class="thumb-item" src="31.jpeg" alt="Thumbnail 2" onclick="gantiFoto(this)">
+          <img class="thumb-item" src="8.jpeg" alt="Thumbnail 3" onclick="gantiFoto(this)">
         </div>
         <button class="btn-geser-thumb" onclick="geserThumbBerikutnya()" title="Foto berikutnya">
           <i class="fa-solid fa-chevron-right"></i>
@@ -457,7 +456,7 @@
     <!-- Kolom Kanan: Info & Kotak Pembelian -->
     <div class="info-kanan">
       <h1>Kitchen Set Aluminum</h1>
-      <div class="harga-utama">Rp. xxx.xxx</div>
+      <div class="harga-utama">Rp2.500.000</div>
 
       <div class="meta-produk">
         <div class="meta-item"><i class="fa-solid fa-table-cells-large"></i><span>Kategori &nbsp;&nbsp;: Kitchen Set</span></div>
@@ -480,7 +479,7 @@
 
         <div class="baris-subtotal">
           <span>Subtotal Pembelian</span>
-          <span class="nilai-subtotal">Rp. xxx.xxx</span>
+          <span class="nilai-subtotal">Rp2.500.000</span>
         </div>
 
         <div class="baris-aksi-utama">
@@ -516,33 +515,33 @@
       <!-- BARIS 1 -->
       <div class="kartu-produk">
         <div>
-          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500" alt="Pintu Aluminium">
+          <img src="32.jpeg" alt="Pintu Aluminium">
           <h4>Pintu Aluminium</h4>
           <p>Aman, kuat, dan modern</p>
         </div>
-        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <div class="kartu-bawah"><span>Rp1.700.000</span>
         <a href="PJBL2_detailProduk.html" class="btn-arrow">
         <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
 
       <div class="kartu-produk">
         <div>
-          <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=500" alt="Rak Aluminium">
+          <img src="25.jpeg" alt="Rak Aluminium">
           <h4>Rak Aluminium</h4>
           <p>Desain minimalis, fungsional, dan elegan</p>
         </div>
-        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <div class="kartu-bawah"><span>Rp1.600.000</span>
         <a href="PJBL2_detailProduk.html" class="btn-arrow">
         <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
 
       <div class="kartu-produk">
         <div>
-          <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=500" alt="Lemari Pakaian Aluminium">
+          <img src="19.jpeg" alt="Lemari Pakaian Aluminium">
           <h4>Lemari Pakaian Aluminium</h4>
           <p>Desain minimalis, fungsional, dan elegan</p>
         </div>
-        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <div class="kartu-bawah"><span>Rp900.000</span>
         <a href="PJBL2_detailProduk.html" class="btn-arrow">
         <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
@@ -550,33 +549,33 @@
       <!-- BARIS 2 -->
       <div class="kartu-produk">
         <div>
-          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500" alt="Jendela Aluminum">
+          <img src="38.jpeg" alt="Jendela Aluminum">
           <h4>Jendela Aluminum</h4>
           <p>Tampilan modern, kuat, dan tahan lama</p>
         </div>
-        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <div class="kartu-bawah"><span>Rp1.500.000</span>
         <a href="PJBL2_detailProduk.html" class="btn-arrow">
         <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
 
       <div class="kartu-produk">
         <div>
-          <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=500" alt="Rak Aluminium">
+          <img src="27.jpeg" alt="Rak Aluminium">
           <h4>Rak Aluminium</h4>
           <p>Desain minimalis, fungsional, dan elegan</p>
         </div>
-        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <div class="kartu-bawah"><span>Rp1.100.000</span>
         <a href="PJBL2_detailProduk.html" class="btn-arrow">
         <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
 
       <div class="kartu-produk sorotan">
         <div>
-          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500" alt="Meja Rias Aluminium">
-          <h4>Meja Rias Aluminium</h4>
+          <img src="4.jpeg" alt="Meja Rias Aluminium">
+          <h4>Meja TV</h4>
           <p>Aman, kuat, dan modern</p>
         </div>
-        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <div class="kartu-bawah"><span>Rp1.400.000</span>
         <a href="PJBL2_detailProduk.html" class="btn-arrow">
         <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
@@ -584,33 +583,33 @@
       <!-- BARIS 3 -->
       <div class="kartu-produk">
         <div>
-          <img src="https://images.unsplash.com/photo-1506377295352-e3154d43ea9e?w=500" alt="Kitchen Set Aluminum">
+          <img src="29.jpeg" alt="Kitchen Set Aluminum">
           <h4>Kitchen Set Aluminum</h4>
           <p>Tampilan modern, kuat, dan tahan lama</p>
         </div>
-        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <div class="kartu-bawah"><span>Rp1.200.000</span>
         <a href="PJBL2_detailProduk.html" class="btn-arrow">
         <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
 
       <div class="kartu-produk">
         <div>
-          <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=500" alt="Lemari Pakaian Aluminium">
+          <img src="37.jpeg" alt="Lemari Pakaian Aluminium">
           <h4>Lemari Pakaian Aluminium</h4>
           <p>Desain minimalis, fungsional, dan elegan</p>
         </div>
-        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <div class="kartu-bawah"><span>Rp800.000</span>
         <a href="PJBL2_detailProduk.html" class="btn-arrow">
         <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
 
       <div class="kartu-produk">
         <div>
-          <img src="https://images.unsplash.com/photo-1556912173-3bb406ef7e77?w=500" alt="Pintu Aluminium">
+          <img src="16.jpeg" alt="Pintu Aluminium">
           <h4>Pintu Aluminium</h4>
           <p>Aman, kuat, dan modern</p>
         </div>
-        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <div class="kartu-bawah"><span>Rp.890.000</span>
         <a href="PJBL2_detailProduk.html" class="btn-arrow">
         <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
@@ -618,33 +617,33 @@
       <!-- BARIS 4 -->
       <div class="kartu-produk">
         <div>
-          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500" alt="Jendela Aluminum">
+          <img src="cendela.jpeg" alt="Jendela Aluminum">
           <h4>Jendela Aluminum</h4>
           <p>Tampilan modern, kuat, dan tahan lama</p>
         </div>
-        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <div class="kartu-bawah"><span>Rp1.000.000</span>
         <a href="PJBL2_detailProduk.html" class="btn-arrow">
         <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
 
       <div class="kartu-produk">
         <div>
-          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500" alt="Rak Aluminium">
+          <img src="25.jpeg" alt="Rak Aluminium">
           <h4>Rak Aluminium</h4>
           <p>Desain minimalis, fungsional, dan elegan</p>
         </div>
-        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <div class="kartu-bawah"><span>Rp1.000.000</span>
         <a href="PJBL2_detailProduk.html" class="btn-arrow">
         <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
 
       <div class="kartu-produk sorotan">
         <div>
-          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=500" alt="Meja Rias Aluminium">
+          <img src="35.jpeg" alt="Meja Rias Aluminium">
           <h4>Meja Rias Aluminium</h4>
           <p>Aman, kuat, dan modern</p>
         </div>
-        <div class="kartu-bawah"><span>Rp.xxx.xxx</span>
+        <div class="kartu-bawah"><span>Rp1.300.000</span>
         <a href="PJBL2_detailProduk.html" class="btn-arrow">
         <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
