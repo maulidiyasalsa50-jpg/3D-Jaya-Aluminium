@@ -83,6 +83,9 @@
     font-size: 14px;
     font-weight: 500;
   }
+  .profil a:hover {
+    color: #2662a8;
+  }
   .profil i {
     font-size: 26px;
     color: #0f294a;
@@ -431,96 +434,96 @@
       align-items: flex-start;
     }
   }
-  /* POP-UP NOTIFIKASI */
-.overlay-notif {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.45);
-  z-index: 999;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-.overlay-notif.tampil {
-  display: flex;
-}
-.modal-notif {
-  background: #ffffff;
-  width: 100%;
-  max-width: 520px;
- 
-  border-radius: 14px;
-  padding: 20px 26px 26px;
-  box-shadow: 0 12px 30px rgba(13, 43, 78, 0.2);
-  max-height: 88vh;
-  overflow-y: auto;
-}
-.header-notif {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 14px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid #cbd5e1;
-}
-.ikon-kiri-notif {
-  font-size: 20px;
-  color: #0d2b4e;
-}
-.header-notif h3 {
-  font-size: 19px;
-  font-weight: 700;
-  color: #0d2b4e;
-}
-.btn-tutup-notif {
-  background: none;
-  border: none;
-  font-size: 20px;
-  color: #475569;
-  cursor: pointer;
-}
-.btn-tutup-notif:hover {
-  color: #0d2b4e;
-}
 
-.daftar-notif {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.item-notif {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  background: #eff5fb;
-  border: 1px solid #94b0cf;
-  border-radius: 10px;
-  padding: 12px 20px;
-}
-.item-notif i {
-  font-size: 22px;
-  color: #0d2b4e;
-  width: 28px;
-  text-align: center;
-  flex-shrink: 0;
-}
-.teks-notif h4 {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #0d2b4e;
-  margin-bottom: 2px;
-}
-.teks-notif p {
-  font-size: 12px;
-  color: #1e293b;
-  margin-bottom: 3px;
-}
-.teks-notif span {
-  font-size: 10.5px;
-  color: #475569;
-  display: block;
-}
+  /* POP-UP NOTIFIKASI */
+  .overlay-notif {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .overlay-notif.tampil {
+    display: flex;
+  }
+  .modal-notif {
+    background: #ffffff;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 14px;
+    padding: 20px 26px 26px;
+    box-shadow: 0 12px 30px rgba(13, 43, 78, 0.2);
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+  .header-notif {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .ikon-kiri-notif {
+    font-size: 20px;
+    color: #0d2b4e;
+  }
+  .header-notif h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0d2b4e;
+  }
+  .btn-tutup-notif {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #475569;
+    cursor: pointer;
+  }
+  .btn-tutup-notif:hover {
+    color: #0d2b4e;
+  }
+
+  .daftar-notif {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .item-notif {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #eff5fb;
+    border: 1px solid #94b0cf;
+    border-radius: 10px;
+    padding: 12px 20px;
+  }
+  .item-notif i {
+    font-size: 22px;
+    color: #0d2b4e;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .teks-notif h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0d2b4e;
+    margin-bottom: 2px;
+  }
+  .teks-notif p {
+    font-size: 12px;
+    color: #1e293b;
+    margin-bottom: 3px;
+  }
+  .teks-notif span {
+    font-size: 10.5px;
+    color: #475569;
+    display: block;
+  }
 </style>
 </head>
 <body>
@@ -542,7 +545,7 @@
         <a href="#" title="Notifikasi" onclick="bukaNotif(event)"><i class="fa-solid fa-bell"></i></a>
       </div>
       <div class="profil">
-        <a href="login.html">
+        <a href="PJBL2_profile.html">
           <i class="fa-solid fa-circle-user"></i>
           <span>Profil</span>
         </a>
@@ -584,7 +587,7 @@
                   <span>1</span>
                   <button type="button" aria-label="Tambah">+</button>
                 </div>
-                <span class="harga-item">Rp. xxx.xxx</span>
+                <span class="harga-item">Rp2.500.000</span>
                 <button type="button" class="btn-hapus" title="Hapus produk"><i class="fa-solid fa-trash-can"></i></button>
               </div>
             </div>
@@ -639,18 +642,18 @@
           <div class="isi-kartu">
             <div class="baris-ringkasan">
               <span>Subtotal Produk</span>
-              <span>: Rp. xxx.xxxx</span>
+              <span>: Rp2.500.000</span>
             </div>
             <div class="baris-ringkasan">
               <span>Ongkos Kirim</span>
-              <span>: Rp. xxx.xxxx</span>
+              <span>: Rp25.000</span>
             </div>
 
             <hr class="garis-pemisah">
 
             <div class="baris-total">
               <span>Total Pembayaran</span>
-              <span>: Rp. xxx.xxx</span>
+              <span>: Rp2.525.000</span>
             </div>
 
             <hr class="garis-pemisah">
@@ -714,86 +717,86 @@
     <div class="copyright">&copy; 2026 3D Jaya Aluminium. All Rights Reserved.</div>
   </footer>
 
-<script>
-  function konfirmasiPesanan(event) {
-    event.preventDefault();
-    alert('Pesanan Anda berhasil dibuat! Terima kasih telah berbelanja di 3D Jaya Aluminium.');
-  }
-</script>
-<!-- POP-UP NOTIFIKASI -->
-<div class="overlay-notif" id="overlayNotif" onclick="tutupLuarNotif(event)">
-  <div class="modal-notif">
-    <div class="header-notif">
-      <i class="fa-regular fa-bell ikon-kiri-notif"></i>
-      <h3>Notifikasi</h3>
-      <button type="button" class="btn-tutup-notif" onclick="tutupNotif()" aria-label="Tutup">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-
-    <div class="daftar-notif">
-      <div class="item-notif">
-        <i class="fa-solid fa-truck"></i>
-        <div class="teks-notif">
-          <h4>Pesanan Dikirim</h4>
-          <p>Pesanan Kitchen Set Aluminium sedang dikirim.</p>
-          <span>26 September 2026, 09.43</span>
-        </div>
+  <!-- POP-UP NOTIFIKASI -->
+  <div class="overlay-notif" id="overlayNotif" onclick="tutupLuarNotif(event)">
+    <div class="modal-notif">
+      <div class="header-notif">
+        <i class="fa-regular fa-bell ikon-kiri-notif"></i>
+        <h3>Notifikasi</h3>
+        <button type="button" class="btn-tutup-notif" onclick="tutupNotif()" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
 
-      <div class="item-notif">
-        <i class="fa-regular fa-circle-check"></i>
-        <div class="teks-notif">
-          <h4>Pesanan Selesai</h4>
-          <p>Pesanan Lemari Pakaian Aluminium telah selesai.</p>
-          <span>30 September 2026, 15.30</span>
+      <div class="daftar-notif">
+        <div class="item-notif">
+          <i class="fa-solid fa-truck"></i>
+          <div class="teks-notif">
+            <h4>Pesanan Dikirim</h4>
+            <p>Pesanan Kitchen Set Aluminium sedang dikirim.</p>
+            <span>26 September 2026, 09.43</span>
+          </div>
         </div>
-      </div>
 
-      <div class="item-notif">
-        <i class="fa-solid fa-clock-rotate-left"></i>
-        <div class="teks-notif">
-          <h4>Pesanan Diproses</h4>
-          <p>Pesanan custom Anda sedang diproses oleh tim produksi.</p>
-          <span>26 Oktober 2026, 10.20</span>
+        <div class="item-notif">
+          <i class="fa-regular fa-circle-check"></i>
+          <div class="teks-notif">
+            <h4>Pesanan Selesai</h4>
+            <p>Pesanan Lemari Pakaian Aluminium telah selesai.</p>
+            <span>30 September 2026, 15.30</span>
+          </div>
         </div>
-      </div>
 
-      <div class="item-notif">
-        <i class="fa-solid fa-bullhorn"></i>
-        <div class="teks-notif">
-          <h4>Informasi Produk</h4>
-          <p>Produk terbaru dari kami kini tersedia di katalog.</p>
-          <span>15 November 2026, 02.37</span>
+        <div class="item-notif">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <div class="teks-notif">
+            <h4>Pesanan Diproses</h4>
+            <p>Pesanan custom Anda sedang diproses oleh tim produksi.</p>
+            <span>26 Oktober 2026, 10.20</span>
+          </div>
         </div>
-      </div>
 
-      <div class="item-notif">
-        <i class="fa-solid fa-certificate"></i>
-        <div class="teks-notif">
-          <h4>Promo Spesial</h4>
-          <p>Dapatkan diskon 10% untuk pemesanan custom bulan ini.</p>
-          <span>03 Desember 2026, 16.55</span>
+        <div class="item-notif">
+          <i class="fa-solid fa-bullhorn"></i>
+          <div class="teks-notif">
+            <h4>Informasi Produk</h4>
+            <p>Produk terbaru dari kami kini tersedia di katalog.</p>
+            <span>15 November 2026, 02.37</span>
+          </div>
+        </div>
+
+        <div class="item-notif">
+          <i class="fa-solid fa-certificate"></i>
+          <div class="teks-notif">
+            <h4>Promo Spesial</h4>
+            <p>Dapatkan diskon 10% untuk pemesanan custom bulan ini.</p>
+            <span>03 Desember 2026, 16.55</span>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
-<script>
-  function bukaNotif(event) {
-    event.preventDefault();
-    document.getElementById('overlayNotif').classList.add('tampil');
-  }
 
-  function tutupNotif() {
-    document.getElementById('overlayNotif').classList.remove('tampil');
-  }
-
-  function tutupLuarNotif(event) {
-    if (event.target.id === 'overlayNotif') {
-      tutupNotif();
+  <script>
+    function konfirmasiPesanan(event) {
+      event.preventDefault();
+      alert('Pesanan Anda berhasil dibuat! Terima kasih telah berbelanja di 3D Jaya Aluminium.');
     }
-  }
-</script>
+
+    function bukaNotif(event) {
+      event.preventDefault();
+      document.getElementById('overlayNotif').classList.add('tampil');
+    }
+
+    function tutupNotif() {
+      document.getElementById('overlayNotif').classList.remove('tampil');
+    }
+
+    function tutupLuarNotif(event) {
+      if (event.target.id === 'overlayNotif') {
+        tutupNotif();
+      }
+    }
+  </script>
 </body>
 </html>
