@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin - 3D Jaya Aluminium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@500;600;700&family=Radio+Canada:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --biru-sidebar: #4672a4;
+      --biru-utama: #2662a8;
+      --biru-gelap: #1f3354;
+      --biru-header-card: #dce9f7;
+      --bg-halaman: #eef1f7;
+      --putih: #ffffff;
+      --teks-gelap: #222831;
+      --teks-abu: #5c6672;
+      --garis-kartu: #b6c8de;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Radio Canada", sans-serif;
+      background-color: var(--bg-halaman);
+      color: var(--teks-gelap);
+      min-height: 100vh;
+    }
+
+    .layout-admin {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Kiri */
+    .sidebar {
+      width: 225px;
+      background-color: var(--biru-sidebar);
+      color: var(--putih);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: width 0.25s ease;
+    }
+
+    .sidebar.ciut {
+      width: 78px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 16px 26px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--putih);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .brand-teks {
+      font-family: "Radio Canada Big", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .sidebar.ciut .brand-teks,
+    .sidebar.ciut .menu-label,
+    .sidebar.ciut .panah-pages,
+    .sidebar.ciut .submenu-pages {
+      display: none !important;
+    }
+
+    .sidebar.ciut .brand-box {
+      justify-content: center;
+      padding: 20px 8px 26px;
+    }
+
+    .sidebar.ciut .menu-item {
+      justify-content: center;
+      padding: 13px 10px;
+    }
+
+    .menu-sidebar {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 20px;
+      color: #e6eef8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .menu-item i.ikon-menu {
+      width: 18px;
+      text-align: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .panah-pages {
+      font-size: 11px;
+      margin-left: 4px;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-pages-grup.terbuka .panah-pages {
+      transform: rotate(90deg);
+    }
+
+    .menu-item:hover,
+    .menu-item.aktif {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--putih);
+      font-weight: 600;
+    }
+
+    /* Kotak Dropdown Pages */
+    .submenu-pages {
+      display: none;
+      background-color: var(--putih);
+      border-radius: 12px;
+      margin: 4px 18px 8px 34px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 12px rgba(20, 35, 60, 0.14);
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .menu-pages-grup.terbuka .submenu-pages {
+      display: flex;
+    }
+
+    .submenu-judul {
+      font-size: 13px;
+      font-weight: 600;
+      color: #b4b9c2;
+      user-select: none;
+    }
+
+    .submenu-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: #4f5661;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .submenu-link:hover {
+      color: var(--biru-utama);
+      font-weight: 600;
+    }
+
+    .tombol-ciut {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--putih);
+      color: var(--biru-sidebar);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin: 34px auto 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar.ciut .tombol-ciut i {
+      transform: rotate(180deg);
+    }
+
+    /* Area Kanan */
+    .area-kanan {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Topbar */
+    .topbar {
+      height: 60px;
+      background-color: #f7f9fc;
+      border-bottom: 1px solid #dfe5ef;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .kotak-cari {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .kotak-cari input {
+      flex: 1;
+      height: 34px;
+      border: none;
+      border-radius: 6px 0 0 6px;
+      background-color: #e6e8ec;
+      padding: 0 12px;
+      font-family: "Radio Canada", sans-serif;
+      font-size: 13px;
+      color: var(--teks-gelap);
+      outline: none;
+    }
+
+    .kotak-cari button {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 0 6px 6px 0;
+      background-color: #4672a4;
+      color: var(--putih);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topbar-kanan {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--teks-abu);
+    }
+
+    .ikon-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 14px;
+      border-right: 1px solid #cfd7e3;
+      color: #8f98a6;
+      font-size: 15px;
+    }
+
+    .ikon-top button {
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .profil-admin {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      color: #6c7582;
+    }
+
+    .profil-admin i {
+      font-size: 18px;
+      color: #9aa3b0;
+    }
+
+    /* Konten Utama */
+    .konten-utama {
+      padding: 24px 28px 32px;
+      flex: 1;
+    }
+
+    .judul-halaman {
+      font-family: "Radio Canada Big", sans-serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: #486f9e;
+      margin-bottom: 20px;
+    }
+
+    /* 3 Kartu Ringkasan */
+    .grid-ringkasan {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .kartu-kpi {
+      background-color: var(--putih);
+      border-radius: 10px;
+      padding: 18px 20px;
+      min-height: 112px;
+      box-shadow: 0 2px 8px rgba(31, 51, 84, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kartu-kpi::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      border-radius: 10px 0 0 10px;
+    }
+
+    .kpi-pendapatan::before {
+      background-color: #4672a4;
+    }
+
+    .kpi-produksi::before {
+      background-color: #008cff;
+    }
+
+    .kpi-konfirmasi::before {
+      background-color: #a6a6a6;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .kpi-pendapatan .kpi-label {
+      color: #4672a4;
+    }
+
+    .kpi-produksi .kpi-label {
+      color: #008cff;
+    }
+
+    .kpi-konfirmasi .kpi-label {
+      color: #8d939b;
+    }
+
+    .kpi-nilai {
+      font-family: "Radio Canada Big", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1c222b;
+    }
+
+    .kpi-ikon {
+      font-size: 38px;
+      color: #d6dbe2;
+      margin-right: 6px;
+    }
+
+    /* Baris Grafik */
+    .grid-grafik {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .panel-box {
+      background-color: var(--putih);
+      border: 1.5px solid var(--garis-kartu);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(31, 51, 84, 0.05);
+    }
+
+    .panel-header {
+      background-color: var(--biru-header-card);
+      padding: 12px 18px;
+      border-bottom: 1px solid #c6d6ea;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-judul {
+      font-family: "Radio Canada Big", sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #4672a4;
+    }
+
+    .ikon-opsi {
+      background: none;
+      border: none;
+      color: #4672a4;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 6px;
+    }
+
+    .panel-body {
+      padding: 18px 20px;
+    }
+
+    .wadah-grafik-area {
+      height: 235px;
+      position: relative;
+    }
+
+    .wadah-grafik-donat {
+      height: 195px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .legenda-donat {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 6px;
+      text-align: center;
+      font-size: 10px;
+      color: #7c8591;
+      line-height: 1.25;
+    }
+
+    .item-legenda {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .titik-warna {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    /* Progress Pesanan */
+    .daftar-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 8px 4px;
+    }
+
+    .item-progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #5b636e;
+      margin-bottom: 8px;
+    }
+
+    .jalur-progress {
+      width: 100%;
+      height: 15px;
+      background-color: #d7dce3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .isi-progress {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .bar-merah {
+      background-color: #ff3b30;
+    }
+
+    .bar-ungu {
+      background-color: #5b4ce8;
+    }
+
+    .bar-hijau {
+      background-color: #35c759;
+    }
+
+    /* Footer Copyright */
+    .footer-admin {
+      background-color: var(--biru-sidebar);
+      color: var(--putih);
+      text-align: center;
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-ringkasan,
+      .grid-grafik {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout-admin">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebarAdmin">
+      <div class="brand-box">
+        <div class="brand-logo">
+          <img src="logo 3d jaya.jpeg" alt="Logo 3D Jaya Aluminium" />
+        </div>
+        <div class="brand-teks">SOLUSI FURNITUR<br />ALUMINIUM</div>
+      </div>
+
+      <ul class="menu-sidebar">
+        <li>
+          <a href="#dashboard" class="menu-item aktif" onclick="pilihMenu(this, 'Dashboard')">
+            <i class="fa-solid fa-gauge-high ikon-menu"></i>
+            <span class="menu-label">Dashboard</span>
+          </a>
+        </li>
+        <li class="menu-pages-grup" id="grupPages">
+          <a href="javascript:void(0)" class="menu-item" onclick="togglePages(this)">
+            <i class="fa-solid fa-folder ikon-menu"></i>
+            <span class="menu-label">Pages</span>
+            <i class="fa-solid fa-chevron-right panah-pages"></i>
+          </a>
+          <div class="submenu-pages">
+            <span class="submenu-judul">Login Screens</span>
+            <a href="login.html" class="submenu-link">Login</a>
+            <a href="register.html" class="submenu-link">Register</a>
+            <a href="lupa-password.html" class="submenu-link">Lupa Password</a>
+          </div>
+        </li>
+        <li>
+          <a href="#laporan" class="menu-item" onclick="pilihMenu(this, 'Laporan grafik')">
+            <i class="fa-solid fa-chart-line ikon-menu"></i>
+            <span class="menu-label">Laporan grafik</span>
+          </a>
+        </li>
+        <li>
+          <a href="#pesanan" class="menu-item" onclick="pilihMenu(this, 'Data Pesanan')">
+            <i class="fa-solid fa-file-lines ikon-menu"></i>
+            <span class="menu-label">Data Pesanan</span>
+          </a>
+        </li>
+      </ul>
+
+      <button type="button" class="tombol-ciut" id="tombolCiut" title="Perkecil / Perlebar Sidebar">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+    </aside>
+
+    <!-- Konten Kanan -->
+    <div class="area-kanan">
+      <header class="topbar">
+        <form class="kotak-cari" onsubmit="cariData(event)">
+          <input type="text" id="inputCari" placeholder="Cari..." />
+          <button type="submit" aria-label="Cari">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+
+        <div class="topbar-kanan">
+          <div class="ikon-top">
+            <button type="button" title="Notifikasi" onclick="alert('Ada 5 PO menunggu konfirmasi.')">
+              <i class="fa-solid fa-bell"></i>
+            </button>
+            <button type="button" title="Pesan" onclick="alert('Tidak ada pesan baru.')">
+              <i class="fa-solid fa-envelope"></i>
+            </button>
+          </div>
+          <div class="profil-admin">
+            <span>Admin</span>
+            <i class="fa-solid fa-circle-user"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="konten-utama">
+        <h1 class="judul-halaman" id="judulHalaman">Dashboard</h1>
+
+        <!-- Kartu Ringkasan -->
+        <section class="grid-ringkasan">
+          <div class="kartu-kpi kpi-pendapatan">
+            <div>
+              <div class="kpi-label">Pendapatan Bulan Ini</div>
+              <div class="kpi-nilai">Rp 999.999</div>
+            </div>
+            <i class="fa-solid fa-calendar-days kpi-ikon"></i>
+          </div>
+
+          <div class="kartu-kpi kpi-produksi">
+            <div>
+              <div class="kpi-label">Sedang Produksi</div>
+              <div class="kpi-nilai">8 PO - 62%</div>
+            </div>
+            <i class="fa-solid fa-arrows-rotate kpi-ikon"></i>
+          </div>
+
+          <div class="kartu-kpi kpi-konfirmasi">
+            <div>
+              <div class="kpi-label">Menunggu Konfirmasi</div>
+              <div class="kpi-nilai">5 PO</div>
+            </div>
+            <i class="fa-solid fa-comments kpi-ikon"></i>
+          </div>
+        </section>
+
+        <!-- Grafik Pesanan & Kategori Terlaris -->
+        <section class="grid-grafik">
+          <div class="panel-box">
+            <div class="panel-header">
+              <h2 class="panel-judul">Grafik Pesanan Per Bulan</h2>
+              <button type="button" class="ikon-opsi" title="Opsi Grafik" onclick="alert('Data grafik periode Jan - Jun.')">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+              </button>
+            </div>
+            <div class="panel-body">
+              <div class="wadah-grafik-area">
+                <canvas id="grafikPesanan"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-header">
+              <h2 class="panel-judul">Kategori Produk Terlaris</h2>
+              <button type="button" class="ikon-opsi" title="Opsi Kategori" onclick="alert('Distribusi peminat kategori produk.')">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+              </button>
+            </div>
+            <div class="panel-body">
+              <div class="wadah-grafik-donat">
+                <canvas id="grafikKategori"></canvas>
+              </div>
+              <div class="legenda-donat">
+                <div class="item-legenda">
+                  <span class="titik-warna" style="background-color: #0018d8;"></span>
+                  <span>Sangat banyak diminati</span>
+                </div>
+                <div class="item-legenda">
+                  <span class="titik-warna" style="background-color: #363f66;"></span>
+                  <span>banyak diminati</span>
+                </div>
+                <div class="item-legenda">
+                  <span class="titik-warna" style="background-color: #1746a2;"></span>
+                  <span>diminati</span>
+                </div>
+                <div class="item-legenda">
+                  <span class="titik-warna" style="background-color: #d6e4f5;"></span>
+                  <span>Cukup</span>
+                </div>
+                <div class="item-legenda">
+                  <span class="titik-warna" style="background-color: #b4b7bd;"></span>
+                  <span>Kurang</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Progress Pesanan -->
+        <section class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-judul">Progress Pesanan</h2>
+          </div>
+          <div class="panel-body">
+            <div class="daftar-progress">
+              <div>
+                <div class="item-progress-header">
+                  <span>Pesanan Pintu Alimium - Bpk. Budi</span>
+                  <span>20%</span>
+                </div>
+                <div class="jalur-progress">
+                  <div class="isi-progress bar-merah" style="width: 20%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="item-progress-header">
+                  <span>Pesanan Jendela - Ibu Sari</span>
+                  <span>60%</span>
+                </div>
+                <div class="jalur-progress">
+                  <div class="isi-progress bar-ungu" style="width: 60%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="item-progress-header">
+                  <span>Pesanan Kitchen Set - Bpk. Andi</span>
+                  <span>Complete!</span>
+                </div>
+                <div class="jalur-progress">
+                  <div class="isi-progress bar-hijau" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer-admin">
+        &copy; 2026 3D Jaya Aluminium. All Rights Reserved.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebarAdmin");
+    const tombolCiut = document.getElementById("tombolCiut");
+    const judulHalaman = document.getElementById("judulHalaman");
+    const grupPages = document.getElementById("grupPages");
+
+    tombolCiut.addEventListener("click", function () {
+      sidebar.classList.toggle("ciut");
+    });
+
+    function togglePages(elemen) {
+      grupPages.classList.toggle("terbuka");
+    }
+
+    function pilihMenu(elemen, namaMenu) {
+      document.querySelectorAll(".menu-item").forEach(function (item) {
+        item.classList.remove("aktif");
+      });
+      elemen.classList.add("aktif");
+      judulHalaman.textContent = namaMenu;
+    }
+
+    function cariData(event) {
+      event.preventDefault();
+      const kataKunci = document.getElementById("inputCari").value.trim();
+      if (!kataKunci) {
+        alert("Masukkan kata kunci pencarian terlebih dahulu.");
+        return;
+      }
+      alert("Mencari: " + kataKunci);
+    }
+
+    // Grafik Area Pesanan Per Bulan
+    const ctxPesanan = document.getElementById("grafikPesanan").getContext("2d");
+    new Chart(ctxPesanan, {
+      type: "line",
+      data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+        datasets: [
+          {
+            label: "Jumlah Pesanan",
+            data: [2, 9, 2, 5, 3, 4],
+            borderColor: "#145ec4",
+            backgroundColor: "#145ec4",
+            fill: true,
+            tension: 0,
+            pointRadius: 3.5,
+            pointBackgroundColor: "#145ec4",
+            borderWidth: 1.5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          }
+        },
+        scales: {
+          y: {
+            min: 0,
+            max: 12,
+            ticks: {
+              stepSize: 3,
+              color: "#222831",
+              font: { size: 11 }
+            },
+            grid: {
+              color: "#9aa0a6"
+            },
+            border: {
+              display: false
+            }
+          },
+          x: {
+            ticks: {
+              color: "#222831",
+              font: { size: 11 }
+            },
+            grid: {
+              color: "#9aa0a6"
+            },
+            border: {
+              display: false
+            }
+          }
+        }
+      }
+    });
+
+    // Plugin label angka di luar irisan donat
+    const labelAngkaDonat = {
+      id: "labelAngkaDonat",
+      afterDraw(chart) {
+        const { ctx } = chart;
+        const dataset = chart.data.datasets[0];
+        const meta = chart.getDatasetMeta(0);
+        if (!meta || !meta.data.length) return;
+
+        ctx.save();
+        ctx.font = "500 10px 'Radio Canada', sans-serif";
+        ctx.fillStyle = "#222831";
+        ctx.strokeStyle = "#555b64";
+        ctx.lineWidth = 1;
+
+        meta.data.forEach((arc, index) => {
+          const angle = (arc.startAngle + arc.endAngle) / 2;
+          const outerRadius = arc.outerRadius;
+          const x1 = arc.x + Math.cos(angle) * outerRadius;
+          const y1 = arc.y + Math.sin(angle) * outerRadius;
+          const x2 = arc.x + Math.cos(angle) * (outerRadius + 9);
+          const y2 = arc.y + Math.sin(angle) * (outerRadius + 9);
+
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+
+          const nilai = dataset.data[index];
+          ctx.textAlign = x2 >= arc.x ? "left" : "right";
+          ctx.textBaseline = "middle";
+          const offsetX = x2 >= arc.x ? 3 : -3;
+          ctx.fillText(String(nilai), x2 + offsetX, y2);
+        });
+
+        ctx.restore();
+      }
+    };
+
+    // Grafik Donat Kategori Produk Terlaris
+    const ctxKategori = document.getElementById("grafikKategori").getContext("2d");
+    new Chart(ctxKategori, {
+      type: "doughnut",
+      data: {
+        labels: [
+          "Sangat banyak diminati",
+          "banyak diminati",
+          "diminati",
+          "Cukup",
+          "Kurang"
+        ],
+        datasets: [
+          {
+            data: [919, 805, 230, 332, 138],
+            backgroundColor: [
+              "#0018d8",
+              "#363f66",
+              "#d6e4f5",
+              "#1746a2",
+              "#b4b7bd"
+            ],
+            borderWidth: 0,
+            hoverOffset: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "48%",
+        layout: {
+          padding: {
+            top: 18,
+            bottom: 18,
+            left: 24,
+            right: 24
+          }
+        },
+        plugins: {
+          legend: {
+            display: false
+          }
+        }
+      },
+      plugins: [labelAngkaDonat]
+    });
+  </script>
+</body>
+</html>

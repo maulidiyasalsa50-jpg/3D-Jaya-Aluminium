@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Pesanan - 3D Jaya Aluminium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@500;600;700&family=Radio+Canada:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --biru-sidebar: #4672a4;
+      --biru-utama: #2662a8;
+      --bg-halaman: #eef1f7;
+      --putih: #ffffff;
+      --teks-gelap: #222831;
+      --teks-abu: #5c6672;
+      --garis-tabel: #c6cbd3;
+      --header-tabel: #ebedf0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Radio Canada", sans-serif;
+      background-color: var(--bg-halaman);
+      color: var(--teks-gelap);
+      min-height: 100vh;
+    }
+
+    .layout-admin {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Kiri */
+    .sidebar {
+      width: 225px;
+      background-color: var(--biru-sidebar);
+      color: var(--putih);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: width 0.25s ease;
+    }
+
+    .sidebar.ciut {
+      width: 78px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 16px 26px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--putih);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .brand-teks {
+      font-family: "Radio Canada Big", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .sidebar.ciut .brand-teks,
+    .sidebar.ciut .menu-label,
+    .sidebar.ciut .panah-pages,
+    .sidebar.ciut .submenu-pages {
+      display: none !important;
+    }
+
+    .sidebar.ciut .brand-box {
+      justify-content: center;
+      padding: 20px 8px 26px;
+    }
+
+    .sidebar.ciut .menu-item {
+      justify-content: center;
+      padding: 13px 10px;
+    }
+
+    .menu-sidebar {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 20px;
+      color: #e6eef8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .menu-item i.ikon-menu {
+      width: 18px;
+      text-align: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .panah-pages {
+      font-size: 11px;
+      margin-left: 4px;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-pages-grup.terbuka .panah-pages {
+      transform: rotate(90deg);
+    }
+
+    .menu-item:hover,
+    .menu-item.aktif {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--putih);
+      font-weight: 600;
+    }
+
+    /* Kotak Dropdown Pages */
+    .submenu-pages {
+      display: none;
+      background-color: var(--putih);
+      border-radius: 12px;
+      margin: 4px 18px 8px 34px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 12px rgba(20, 35, 60, 0.14);
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .menu-pages-grup.terbuka .submenu-pages {
+      display: flex;
+    }
+
+    .submenu-judul {
+      font-size: 13px;
+      font-weight: 600;
+      color: #b4b9c2;
+      user-select: none;
+    }
+
+    .submenu-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: #4f5661;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .submenu-link:hover {
+      color: var(--biru-utama);
+      font-weight: 600;
+    }
+
+    .tombol-ciut {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--putih);
+      color: var(--biru-sidebar);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin: 34px auto 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar.ciut .tombol-ciut i {
+      transform: rotate(180deg);
+    }
+
+    /* Area Kanan */
+    .area-kanan {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Topbar */
+    .topbar {
+      height: 60px;
+      background-color: #f7f9fc;
+      border-bottom: 1px solid #dfe5ef;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .kotak-cari {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .kotak-cari input {
+      flex: 1;
+      height: 34px;
+      border: none;
+      border-radius: 6px 0 0 6px;
+      background-color: #e6e8ec;
+      padding: 0 12px;
+      font-family: "Radio Canada", sans-serif;
+      font-size: 13px;
+      color: var(--teks-gelap);
+      outline: none;
+    }
+
+    .kotak-cari button {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 0 6px 6px 0;
+      background-color: #4672a4;
+      color: var(--putih);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topbar-kanan {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--teks-abu);
+    }
+
+    .ikon-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-right: 14px;
+      border-right: 1px solid #cfd7e3;
+    }
+
+    .btn-ikon-top {
+      background: none;
+      border: none;
+      color: #b5bcc7;
+      cursor: pointer;
+      font-size: 16px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      transition: color 0.15s;
+    }
+
+    .btn-ikon-top:hover {
+      color: #4672a4;
+    }
+
+    .titik-notifikasi {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #ff4d4f;
+    }
+
+    /* Pop-up Pusat Notifikasi */
+    .bungkus-notifikasi {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .popup-notifikasi {
+      display: none;
+      position: absolute;
+      top: 42px;
+      right: -75px;
+      width: 340px;
+      background-color: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(24, 42, 72, 0.2);
+      overflow: hidden;
+      z-index: 999;
+      border: 1px solid #d5dfec;
+      text-align: left;
+    }
+
+    .popup-notifikasi.tampil {
+      display: block;
+    }
+
+    .popup-notif-header {
+      background-color: #4672a4;
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .popup-notif-header h3 {
+      font-family: "Radio Canada Big", sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .popup-notif-header i {
+      font-size: 18px;
+    }
+
+    .popup-notif-body {
+      padding: 14px 20px 16px;
+    }
+
+    .notif-bulan {
+      font-size: 14px;
+      color: #4c72a1;
+      margin-bottom: 14px;
+    }
+
+    .notif-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #8ea7c7;
+    }
+
+    .notif-ikon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .notif-biru {
+      background-color: #4672a4;
+    }
+
+    .notif-hijau {
+      background-color: #2ecc51;
+    }
+
+    .notif-kuning {
+      background-color: #ffcc00;
+    }
+
+    .notif-teks {
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: #1f242c;
+      font-weight: 500;
+    }
+
+    .notif-footer {
+      text-align: center;
+      padding-top: 12px;
+    }
+
+    .notif-footer a {
+      font-size: 13px;
+      color: #4c72a1;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .notif-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Pop-up Pusat Pesan */
+    .bungkus-pesan {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .popup-pesan {
+      display: none;
+      position: absolute;
+      top: 42px;
+      right: -45px;
+      width: 345px;
+      background-color: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(24, 42, 72, 0.2);
+      overflow: hidden;
+      z-index: 999;
+      border: 1px solid #d5dfec;
+      text-align: left;
+    }
+
+    .popup-pesan.tampil {
+      display: block;
+    }
+
+    .popup-pesan-header {
+      background-color: #4672a4;
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .popup-pesan-header h3 {
+      font-family: "Radio Canada Big", sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .popup-pesan-header i {
+      font-size: 18px;
+    }
+
+    .popup-pesan-body {
+      padding: 10px 20px 14px;
+    }
+
+    .pesan-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid #8ea7c7;
+    }
+
+    .pesan-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: #2d5584;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .pesan-konten {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .pesan-teks {
+      font-size: 13.5px;
+      line-height: 1.3;
+      color: #1f242c;
+      font-weight: 500;
+    }
+
+    .pesan-meta {
+      font-size: 12px;
+      color: #5b82ad;
+      font-weight: 400;
+    }
+
+    .pesan-footer {
+      text-align: center;
+      padding-top: 12px;
+    }
+
+    .pesan-footer a {
+      font-size: 13px;
+      color: #4c72a1;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .pesan-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .profil-admin {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      color: #aeb5c0;
+    }
+
+    .profil-admin i {
+      font-size: 18px;
+      color: #c2c8d1;
+    }
+
+    /* Konten Utama */
+    .konten-utama {
+      padding: 26px 28px 28px;
+      flex: 1;
+    }
+
+    .baris-judul {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .judul-halaman {
+      font-family: "Radio Canada Big", sans-serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: #4c72a1;
+    }
+
+    .info-halaman {
+      font-size: 15px;
+      color: #4c72a1;
+    }
+
+    /* Wadah Tabel Pesanan */
+    .daftar-tabel {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pembungkus-tabel {
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--putih);
+      border: 1px solid var(--garis-tabel);
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+
+    table.tabel-pesanan {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      color: #2c313a;
+    }
+
+    table.tabel-pesanan th,
+    table.tabel-pesanan td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--garis-tabel);
+      border-right: 1px solid var(--garis-tabel);
+      white-space: nowrap;
+    }
+
+    table.tabel-pesanan th:last-child,
+    table.tabel-pesanan td:last-child {
+      border-right: none;
+    }
+
+    table.tabel-pesanan tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.tabel-pesanan thead th {
+      background-color: var(--header-tabel);
+      font-weight: 600;
+      color: #2f343d;
+    }
+
+    table.tabel-pesanan tbody tr:hover {
+      background-color: #f7faff;
+    }
+
+    /* Pagination Kanan Bawah */
+    .baris-pagination {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 28px;
+    }
+
+    .kotak-pagination {
+      background-color: #dce9f7;
+      border: 1.5px solid #b8cae0;
+      border-radius: 10px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 14px;
+      color: #4672a4;
+    }
+
+    .btn-page {
+      background: none;
+      border: none;
+      color: #4672a4;
+      font-family: "Radio Canada", sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .btn-page:hover,
+    .btn-page.aktif {
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .pemisah-page {
+      color: #4672a4;
+      user-select: none;
+    }
+
+    /* Footer Copyright */
+    .footer-admin {
+      background-color: var(--biru-sidebar);
+      color: var(--putih);
+      text-align: center;
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout-admin">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebarAdmin">
+      <div class="brand-box">
+        <div class="brand-logo">
+          <img src="logo 3d jaya.jpeg" alt="Logo 3D Jaya Aluminium" />
+        </div>
+        <div class="brand-teks">SOLUSI FURNITUR<br />ALUMINIUM</div>
+      </div>
+
+      <ul class="menu-sidebar">
+        <li>
+          <a href="dashboard-admin.html" class="menu-item">
+            <i class="fa-solid fa-gauge-high ikon-menu"></i>
+            <span class="menu-label">Dashboard</span>
+          </a>
+        </li>
+        <li class="menu-pages-grup" id="grupPages">
+          <a href="javascript:void(0)" class="menu-item" onclick="togglePages()">
+            <i class="fa-solid fa-folder ikon-menu"></i>
+            <span class="menu-label">Pages</span>
+            <i class="fa-solid fa-chevron-right panah-pages"></i>
+          </a>
+          <div class="submenu-pages">
+            <span class="submenu-judul">Login Screens</span>
+            <a href="login.html" class="submenu-link">Login</a>
+            <a href="register.html" class="submenu-link">Register</a>
+            <a href="lupa-password.html" class="submenu-link">Lupa Password</a>
+          </div>
+        </li>
+        <li>
+          <a href="laporan-grafik.html" class="menu-item">
+            <i class="fa-solid fa-chart-line ikon-menu"></i>
+            <span class="menu-label">Laporan grafik</span>
+          </a>
+        </li>
+        <li>
+          <a href="#pesanan" class="menu-item aktif" onclick="pilihMenu(this)">
+            <i class="fa-solid fa-file-lines ikon-menu"></i>
+            <span class="menu-label">Data Pesanan</span>
+          </a>
+        </li>
+      </ul>
+
+      <button type="button" class="tombol-ciut" id="tombolCiut" title="Perkecil / Perlebar Sidebar">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+    </aside>
+
+    <!-- Konten Kanan -->
+    <div class="area-kanan">
+      <header class="topbar">
+        <form class="kotak-cari" onsubmit="cariData(event)">
+          <input type="text" id="inputCari" placeholder="Cari..." />
+          <button type="submit" aria-label="Cari">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+
+        <div class="topbar-kanan">
+          <div class="ikon-top">
+            <!-- Notifikasi -->
+            <div class="bungkus-notifikasi" id="bungkusNotifikasi">
+              <button type="button" class="btn-ikon-top" title="Notifikasi" onclick="toggleNotifikasi(event)">
+                <i class="fa-solid fa-bell"></i>
+                <span class="titik-notifikasi"></span>
+              </button>
+
+              <div class="popup-notifikasi" id="popupNotifikasi">
+                <div class="popup-notif-header">
+                  <h3>Pusat Notifikasi</h3>
+                  <i class="fa-regular fa-bell"></i>
+                </div>
+                <div class="popup-notif-body">
+                  <div class="notif-bulan">November 2026</div>
+
+                  <div class="notif-item">
+                    <div class="notif-ikon notif-biru">
+                      <i class="fa-regular fa-file-lines"></i>
+                    </div>
+                    <div class="notif-teks">Laporan bulanan baru sudah siap diunduh</div>
+                  </div>
+
+                  <div class="notif-item">
+                    <div class="notif-ikon notif-hijau">
+                      <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+                    <div class="notif-teks">Pembayaran Rp.5.000.000 dari Budi Santoso sudah masuk!</div>
+                  </div>
+
+                  <div class="notif-item">
+                    <div class="notif-ikon notif-kuning">
+                      <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="notif-teks">Stok aluminium hampir habis, segera restok!</div>
+                  </div>
+
+                  <div class="notif-footer">
+                    <a href="#semua-notifikasi" onclick="alert('Menampilkan semua riwayat notifikasi.'); return false;">Lihat semua Notifikasi</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pesan -->
+            <div class="bungkus-pesan" id="bungkusPesan">
+              <button type="button" class="btn-ikon-top" title="Pesan" onclick="togglePesan(event)">
+                <i class="fa-solid fa-envelope"></i>
+                <span class="titik-notifikasi"></span>
+              </button>
+
+              <div class="popup-pesan" id="popupPesan">
+                <div class="popup-pesan-header">
+                  <h3>Pusat Pesan</h3>
+                  <i class="fa-regular fa-comment-dots"></i>
+                </div>
+                <div class="popup-pesan-body">
+                  <div class="pesan-item">
+                    <div class="pesan-avatar">
+                      <i class="fa-solid fa-circle-user"></i>
+                    </div>
+                    <div class="pesan-konten">
+                      <div class="pesan-teks">Halo, saya mau tanya harga pintu alumium</div>
+                      <div class="pesan-meta">Budi Santoso . 58m</div>
+                    </div>
+                  </div>
+
+                  <div class="pesan-item">
+                    <div class="pesan-avatar">
+                      <i class="fa-solid fa-circle-user"></i>
+                    </div>
+                    <div class="pesan-konten">
+                      <div class="pesan-teks">Saya sudah kirim foto jendela referensi saya</div>
+                      <div class="pesan-meta">Sari Dewi . 1h</div>
+                    </div>
+                  </div>
+
+                  <div class="pesan-item">
+                    <div class="pesan-avatar">
+                      <i class="fa-solid fa-circle-user"></i>
+                    </div>
+                    <div class="pesan-konten">
+                      <div class="pesan-teks">Kapaan kitchen set saya bisa dipasang?</div>
+                      <div class="pesan-meta">Andi Pratama . 2h</div>
+                    </div>
+                  </div>
+
+                  <div class="pesan-footer">
+                    <a href="#semua-pesan" onclick="alert('Menampilkan semua pesan masuk.'); return false;">Baca Pesan Lainnya..</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profil-admin">
+            <span>Admin</span>
+            <i class="fa-solid fa-circle-user"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="konten-utama">
+        <div class="baris-judul">
+          <h1 class="judul-halaman">Data Pesanan</h1>
+          <div class="info-halaman" id="infoHalaman">Halaman 1 dari 67 halaman</div>
+        </div>
+
+        <div class="daftar-tabel">
+          <!-- Tabel 1 -->
+          <div class="pembungkus-tabel">
+            <table class="tabel-pesanan">
+              <thead>
+                <tr>
+                  <th>Nama Customer</th>
+                  <th>Produk</th>
+                  <th>Alamat</th>
+                  <th>Jumlah</th>
+                  <th>Tanggal Pesan</th>
+                  <th>Total Harga</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Budi Santoso</td>
+                  <td>Pintu Alumium</td>
+                  <td>Malang</td>
+                  <td>2 unit</td>
+                  <td>12/11/26</td>
+                  <td>Rp.5.000.000</td>
+                </tr>
+                <tr>
+                  <td>Jacob Jones</td>
+                  <td>Kitchen set</td>
+                  <td>Batu</td>
+                  <td>1 unit</td>
+                  <td>10/27/26</td>
+                  <td>Rp.8.000.000</td>
+                </tr>
+                <tr>
+                  <td>Bessie Cooper</td>
+                  <td>Jendela</td>
+                  <td>Malang</td>
+                  <td>3 unit</td>
+                  <td>10/28/26</td>
+                  <td>Rp.6.000.000</td>
+                </tr>
+                <tr>
+                  <td>Devon Lane</td>
+                  <td>Rak</td>
+                  <td>Surabaya</td>
+                  <td>1 unit</td>
+                  <td>09/15/26</td>
+                  <td>Rp.4.000.000</td>
+                </tr>
+                <tr>
+                  <td>Leslie Alexander</td>
+                  <td>Lemari pakaian</td>
+                  <td>Kediri</td>
+                  <td>1 unit</td>
+                  <td>08/27/26</td>
+                  <td>Rp.7.000.000</td>
+                </tr>
+                <tr>
+                  <td>Kathryn Murphy</td>
+                  <td>Meja Rias</td>
+                  <td>Malang</td>
+                  <td>2 unit</td>
+                  <td>05/15/26</td>
+                  <td>Rp.9.000.000</td>
+                </tr>
+                <tr>
+                  <td>Annette Black</td>
+                  <td>Lemari Dapur</td>
+                  <td>Malang</td>
+                  <td>1 unit</td>
+                  <td>12/19/25</td>
+                  <td>Rp.3.000.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tabel 2 -->
+          <div class="pembungkus-tabel">
+            <table class="tabel-pesanan">
+              <thead>
+                <tr>
+                  <th>Nama Customer</th>
+                  <th>Produk</th>
+                  <th>Alamat</th>
+                  <th>Jumlah</th>
+                  <th>Tanggal Pesan</th>
+                  <th>Total Harga</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Budi Santoso</td>
+                  <td>Pintu Alumium</td>
+                  <td>Malang</td>
+                  <td>2 unit</td>
+                  <td>12/11/26</td>
+                  <td>Rp.5.000.000</td>
+                </tr>
+                <tr>
+                  <td>Jacob Jones</td>
+                  <td>Kitchen set</td>
+                  <td>Batu</td>
+                  <td>1 unit</td>
+                  <td>10/27/26</td>
+                  <td>Rp.8.000.000</td>
+                </tr>
+                <tr>
+                  <td>Bessie Cooper</td>
+                  <td>Jendela</td>
+                  <td>Malang</td>
+                  <td>3 unit</td>
+                  <td>10/28/26</td>
+                  <td>Rp.6.000.000</td>
+                </tr>
+                <tr>
+                  <td>Devon Lane</td>
+                  <td>Rak</td>
+                  <td>Surabaya</td>
+                  <td>1 unit</td>
+                  <td>09/15/26</td>
+                  <td>Rp.4.000.000</td>
+                </tr>
+                <tr>
+                  <td>Leslie Alexander</td>
+                  <td>Lemari pakaian</td>
+                  <td>Kediri</td>
+                  <td>1 unit</td>
+                  <td>08/27/26</td>
+                  <td>Rp.7.000.000</td>
+                </tr>
+                <tr>
+                  <td>Kathryn Murphy</td>
+                  <td>Meja Rias</td>
+                  <td>Malang</td>
+                  <td>2 unit</td>
+                  <td>05/15/26</td>
+                  <td>Rp.9.000.000</td>
+                </tr>
+                <tr>
+                  <td>Annette Black</td>
+                  <td>Lemari Dapur</td>
+                  <td>Malang</td>
+                  <td>1 unit</td>
+                  <td>12/19/25</td>
+                  <td>Rp.3.000.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tabel 3 -->
+          <div class="pembungkus-tabel">
+            <table class="tabel-pesanan">
+              <thead>
+                <tr>
+                  <th>Nama Customer</th>
+                  <th>Produk</th>
+                  <th>Alamat</th>
+                  <th>Jumlah</th>
+                  <th>Tanggal Pesan</th>
+                  <th>Total Harga</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Budi Santoso</td>
+                  <td>Pintu Alumium</td>
+                  <td>Malang</td>
+                  <td>2 unit</td>
+                  <td>12/11/26</td>
+                  <td>Rp.5.000.000</td>
+                </tr>
+                <tr>
+                  <td>Jacob Jones</td>
+                  <td>Kitchen set</td>
+                  <td>Batu</td>
+                  <td>1 unit</td>
+                  <td>10/27/26</td>
+                  <td>Rp.8.000.000</td>
+                </tr>
+                <tr>
+                  <td>Bessie Cooper</td>
+                  <td>Jendela</td>
+                  <td>Malang</td>
+                  <td>3 unit</td>
+                  <td>10/28/26</td>
+                  <td>Rp.6.000.000</td>
+                </tr>
+                <tr>
+                  <td>Devon Lane</td>
+                  <td>Rak</td>
+                  <td>Surabaya</td>
+                  <td>1 unit</td>
+                  <td>09/15/26</td>
+                  <td>Rp.4.000.000</td>
+                </tr>
+                <tr>
+                  <td>Leslie Alexander</td>
+                  <td>Lemari pakaian</td>
+                  <td>Kediri</td>
+                  <td>1 unit</td>
+                  <td>08/27/26</td>
+                  <td>Rp.7.000.000</td>
+                </tr>
+                <tr>
+                  <td>Kathryn Murphy</td>
+                  <td>Meja Rias</td>
+                  <td>Malang</td>
+                  <td>2 unit</td>
+                  <td>05/15/26</td>
+                  <td>Rp.9.000.000</td>
+                </tr>
+                <tr>
+                  <td>Annette Black</td>
+                  <td>Lemari Dapur</td>
+                  <td>Malang</td>
+                  <td>1 unit</td>
+                  <td>12/19/25</td>
+                  <td>Rp.3.000.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="baris-pagination">
+          <div class="kotak-pagination">
+            <button type="button" class="btn-page" onclick="geserHalaman('prev')">&lt;</button>
+            <button type="button" class="btn-page aktif" data-page="1" onclick="pilihHalaman(1)">1</button>
+            <span class="pemisah-page">|</span>
+            <button type="button" class="btn-page" data-page="2" onclick="pilihHalaman(2)">2</button>
+            <span class="pemisah-page">|</span>
+            <button type="button" class="btn-page" data-page="3" onclick="pilihHalaman(3)">3</button>
+            <span class="pemisah-page">|</span>
+            <button type="button" class="btn-page" data-page="4" onclick="pilihHalaman(4)">4</button>
+            <span class="pemisah-page">|</span>
+            <button type="button" class="btn-page" data-page="5" onclick="pilihHalaman(5)">5</button>
+            <span class="pemisah-page">|</span>
+            <button type="button" class="btn-page" data-page="6" onclick="pilihHalaman(6)">6</button>
+            <button type="button" class="btn-page" onclick="geserHalaman('next')">&gt;</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer-admin">
+        &copy; 2026 3D Jaya Aluminium. All Rights Reserved.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebarAdmin");
+    const tombolCiut = document.getElementById("tombolCiut");
+    const grupPages = document.getElementById("grupPages");
+    const infoHalaman = document.getElementById("infoHalaman");
+    const popupNotifikasi = document.getElementById("popupNotifikasi");
+    const bungkusNotifikasi = document.getElementById("bungkusNotifikasi");
+    const popupPesan = document.getElementById("popupPesan");
+    const bungkusPesan = document.getElementById("bungkusPesan");
+    let halamanAktif = 1;
+
+    tombolCiut.addEventListener("click", function () {
+      sidebar.classList.toggle("ciut");
+    });
+
+    function togglePages() {
+      grupPages.classList.toggle("terbuka");
+    }
+
+    function toggleNotifikasi(event) {
+      event.stopPropagation();
+      popupPesan.classList.remove("tampil");
+      popupNotifikasi.classList.toggle("tampil");
+    }
+
+    function togglePesan(event) {
+      event.stopPropagation();
+      popupNotifikasi.classList.remove("tampil");
+      popupPesan.classList.toggle("tampil");
+    }
+
+    document.addEventListener("click", function (event) {
+      if (!bungkusNotifikasi.contains(event.target)) {
+        popupNotifikasi.classList.remove("tampil");
+      }
+      if (!bungkusPesan.contains(event.target)) {
+        popupPesan.classList.remove("tampil");
+      }
+    });
+
+    function pilihMenu(elemen) {
+      document.querySelectorAll(".menu-item").forEach(function (item) {
+        item.classList.remove("aktif");
+      });
+      elemen.classList.add("aktif");
+    }
+
+    function cariData(event) {
+      event.preventDefault();
+      const kataKunci = document.getElementById("inputCari").value.trim().toLowerCase();
+      document.querySelectorAll(".tabel-pesanan tbody tr").forEach(function (baris) {
+        const teksBaris = baris.textContent.toLowerCase();
+        baris.style.display = teksBaris.includes(kataKunci) ? "" : "none";
+      });
+    }
+
+    function pilihHalaman(no) {
+      halamanAktif = no;
+      infoHalaman.textContent = "Halaman " + no + " dari 67 halaman";
+      document.querySelectorAll(".btn-page[data-page]").forEach(function (btn) {
+        btn.classList.toggle("aktif", Number(btn.dataset.page) === no);
+      });
+    }
+
+    function geserHalaman(arah) {
+      if (arah === "prev" && halamanAktif > 1) {
+        pilihHalaman(halamanAktif - 1);
+      } else if (arah === "next" && halamanAktif < 6) {
+        pilihHalaman(halamanAktif + 1);
+      }
+    }
+  </script>
+</body>
+</html>

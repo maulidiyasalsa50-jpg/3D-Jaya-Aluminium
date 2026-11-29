@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Akun - 3D Jaya Mebel Aluminium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@500;600;700&family=Radio+Canada:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Radio Canada', sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Radio Canada Big', sans-serif;
+  }
+  body {
+    background: #ffffff;
+    color: #0d2b4e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 1. NAVBAR */
+  header {
+    background: #ffffff;
+    padding: 12px 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo-nav {
+    height: 42px;
+    object-fit: contain;
+  }
+  nav {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+  }
+  nav a {
+    text-decoration: none;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 400;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid transparent;
+  }
+  nav a:hover,
+  nav a.aktif {
+    color: #2662a8;
+    border-bottom: 1.5px solid #2662a8;
+  }
+  .kanan-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .ikon-aksi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ikon-aksi a {
+    color: #0f294a;
+    font-size: 17px;
+    text-decoration: none;
+  }
+  .ikon-aksi a:hover {
+    color: #2662a8;
+  }
+  .profil a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #2662a8;
+    font-size: 14px;
+    font-weight: 500;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid #2662a8;
+  }
+  .profil i {
+    font-size: 26px;
+    color: #2662a8;
+  }
+
+  /* 2. BANNER BIRU */
+  .banner-seksi {
+    background: #2662a8;
+    color: #ffffff;
+    padding: 18px 70px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .banner-seksi i {
+    font-size: 30px;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+  .banner-seksi h1,
+  .banner-seksi h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .banner-seksi p {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* 3. WADAH KONTEN */
+  .wadah-konten {
+    max-width: 1180px;
+    width: 100%;
+    margin: 32px auto 44px;
+    padding: 0 70px;
+  }
+
+  /* Grid Profil Atas */
+  .grid-profil {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* Sidebar Kiri */
+  .kartu-sidebar {
+    background: #ffffff;
+    border: 1.5px solid #94b0cf;
+    border-radius: 14px;
+    padding: 24px 28px;
+  }
+  .avatar-profil {
+    text-align: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #94b0cf;
+    margin-bottom: 18px;
+  }
+  .avatar-profil i {
+    font-size: 68px;
+    color: #1d4e89;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .avatar-profil h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0d2b4e;
+    margin-bottom: 3px;
+  }
+ 
+  
+
+  .menu-sidebar {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .menu-sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: #0d2b4e;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 4px 0;
+  }
+  .menu-sidebar a:hover {
+    color: #2662a8;
+  }
+  .menu-sidebar i {
+    width: 22px;
+    text-align: center;
+    font-size: 16px;
+    color: #0d2b4e;
+  }
+
+  /* Kartu Informasi Profil Kanan */
+  .kartu-info {
+    background: #ffffff;
+    border: 1.5px solid #94b0cf;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .header-info {
+    background: #d8e5f3;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid #94b0cf;
+  }
+  .judul-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0d2b4e;
+  }
+  .judul-info i {
+    font-size: 20px;
+    color: #1d4e89;
+  }
+  .btn-edit-profil {
+    background: #ffffff;
+    border: 1px solid #94b0cf;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #0d2b4e;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-edit-profil:hover {
+    border-color: #2662a8;
+    color: #2662a8;
+  }
+
+  .isi-info {
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .baris-info {
+    display: grid;
+    grid-template-columns: 155px 1fr;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0d2b4e;
+  }
+
+  /* Filter Riwayat Pembelian */
+  .filter-riwayat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .btn-filter {
+    padding: 8px 34px;
+    border-radius: 999px;
+    border: 1px solid #94b0cf;
+    background: #e6eff8;
+    color: #0d2b4e;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-filter.aktif,
+  .btn-filter:hover {
+    background: #3b6998;
+    border-color: #3b6998;
+    color: #ffffff;
+  }
+
+  /* Daftar Pesanan */
+  .daftar-pesanan {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .kartu-pesanan {
+    background: #ffffff;
+    border: 1px solid #94b0cf;
+    border-radius: 14px;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .pesanan-kiri {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .pesanan-kiri img {
+    width: 112px;
+    height: 74px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .pesanan-kiri h4 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0d2b4e;
+    margin-bottom: 4px;
+  }
+  .pesanan-kiri span {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0d2b4e;
+  }
+  .badge-status {
+    padding: 7px 36px;
+    border-radius: 999px;
+    border: 1px solid #94b0cf;
+    background: #e6eff8;
+    color: #0d2b4e;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* 4. FOOTER */
+  .footer {
+    background: #2662a8;
+    color: #ffffff;
+    width: 100%;
+    margin-top: auto;
+  }
+  .footer-atas {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 25px;
+    padding: 35px 70px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  }
+  .f-kiri {
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .badge {
+    width: 60px;
+    height: 60px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 0 12px 0;
+    overflow: hidden;
+  }
+  .badge img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+  .f-kolom {
+    font-size: 13.5px;
+    line-height: 2.4;
+  }
+  .f-kolom p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .f-kolom i {
+    width: 24px;
+  }
+  .f-kolom a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .copyright {
+    text-align: center;
+    padding: 13px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 960px) {
+    header, .banner-seksi, .wadah-konten, .footer-atas {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .grid-profil, .footer-atas {
+      grid-template-columns: 1fr;
+    }
+    .kartu-pesanan {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <a href="index.html">
+      <img src="logo 3d jaya.jpeg" alt="Logo 3D Jaya" class="logo-nav">
+    </a>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="PJBL2_kategori.html">Kategori</a>
+      <a href="index.html">Tentang</a>
+      <a href="index.html">Kontak</a>
+    </nav>
+    <div class="kanan-nav">
+      <div class="ikon-aksi">
+        <a href="PJBL2_keranjang.html" title="Keranjang Belanja"><i class="fa-solid fa-cart-shopping"></i></a>
+        <a href="PJBL2_notifikasi.html" title="Notifikasi"><i class="fa-solid fa-bell"></i></a>
+      </div>
+      <div class="profil">
+        <a href="PJBL2_profil.html">
+          <i class="fa-solid fa-circle-user"></i>
+          <span>Profil</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER PROFIL AKUN -->
+  <section class="banner-seksi">
+    <i class="fa-solid fa-circle-user"></i>
+    <div>
+      <h1>Profil Akun</h1>
+      <p>Kelola informasi akun Anda di sini.</p>
+    </div>
+  </section>
+
+  <!-- KONTEN PROFIL & INFORMASI -->
+  <main class="wadah-konten">
+    <div class="grid-profil">
+      <aside class="kartu-sidebar">
+        <div class="avatar-profil">
+          <i class="fa-solid fa-circle-user"></i>
+          <h3>Jhon Dae</h3>
+          <span>jhondae@gmail.com</span>
+        </div>
+        <ul class="menu-sidebar">
+          <li><a href="#informasi-profil"><i class="fa-solid fa-user"></i> Data Diri</a></li>
+          <li><a href="#riwayat-pembelian"><i class="fa-regular fa-calendar-check"></i> Riwayat Pembelian</a></li>
+          <li><a href="#ubah-password"><i class="fa-solid fa-lock"></i> Ubah Password</a></li>
+          <li><a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+        </ul>
+      </aside>
+
+      <div class="kartu-info" id="informasi-profil">
+        <div class="header-info">
+          <div class="judul-info">
+            <i class="fa-solid fa-user"></i>
+            <span>Informasi Profil</span>
+          </div>
+          <button type="button" class="btn-edit-profil">
+            <i class="fa-solid fa-pen"></i> Edit Profil
+          </button>
+        </div>
+        <div class="isi-info">
+          <div class="baris-info">
+            <span>Nama Lengkap</span>
+            <span>: Jhon Dae</span>
+          </div>
+          <div class="baris-info">
+            <span>E-mail</span>
+            <span>: jhondae@gmail.com</span>
+          </div>
+          <div class="baris-info">
+            <span>Nomor HP</span>
+            <span>: 08xxxxxxx</span>
+          </div>
+          <div class="baris-info">
+            <span>Alamat</span>
+            <span>: Jl. Mawar melati</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BANNER RIWAYAT PEMBELIAN -->
+  <section class="banner-seksi" id="riwayat-pembelian">
+    <i class="fa-solid fa-clock-rotate-left"></i>
+    <div>
+      <h2>Riwayat Pembelian</h2>
+      <p>Lihat daftar pesanan yang pernah Anda lakukan di 3D Jaya Aluminum.</p>
+    </div>
+  </section>
+
+  <!-- DAFTAR RIWAYAT PEMBELIAN -->
+  <section class="wadah-konten">
+    <div class="filter-riwayat">
+      <button type="button" class="btn-filter aktif">Semua</button>
+      <button type="button" class="btn-filter">Selesai</button>
+      <button type="button" class="btn-filter">Diproses</button>
+      <button type="button" class="btn-filter">Dikirim</button>
+    </div>
+
+    <div class="daftar-pesanan">
+      <div class="kartu-pesanan">
+        <div class="pesanan-kiri">
+          <img src="kitchenset2.jpeg" alt="Kitchen set">
+          <div>
+            <h4>Kitchen set</h4>
+            <span>Rp.xxx.xxx</span>
+          </div>
+        </div>
+        <span class="badge-status">Dikirim</span>
+      </div>
+
+      <div class="kartu-pesanan">
+        <div class="pesanan-kiri">
+          <img src="lemariPakaian.jpeg" alt="Lemari Aluminium">
+          <div>
+            <h4>Lemari Aluminium</h4>
+            <span>Rp.xxx.xxx</span>
+          </div>
+        </div>
+        <span class="badge-status">Diproses</span>
+      </div>
+
+      <div class="kartu-pesanan">
+        <div class="pesanan-kiri">
+          <img src="pintualmn.jpeg" alt="Pintu Aluminium">
+          <div>
+            <h4>Pintu Aluminium</h4>
+            <span>Rp.xxx.xxx</span>
+          </div>
+        </div>
+        <span class="badge-status">Dikirim</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-atas">
+      <div class="f-kiri">
+        <div class="badge">
+          <img src="logo 3d jaya.jpeg" alt="3D Jaya Aluminium">
+        </div>
+        <p>Menyediakan berbagai produk mebel aluminium berkualitas seperti lemari, kitchen set, pintu, dan produk custom sesuai kebutuhan pelanggan.</p>
+      </div>
+      <div class="f-kolom">
+        <p><i class="fa-solid fa-location-dot"></i> Malang, Jawa Timur</p>
+        <p><i class="fa-solid fa-phone"></i> 08xxxxxxxxxxx</p>
+        <p><i class="fa-regular fa-envelope"></i> <a href="mailto:info@3djayaaluminium.com">info@3djayaaluminium.com</a></p>
+      </div>
+      <div class="f-kolom">
+        <p><i class="fa-brands fa-instagram"></i> @3djayaaluminium</p>
+        <p><i class="fa-brands fa-tiktok"></i> @3djayaaluminium</p>
+        <p><i class="fa-brands fa-facebook-f"></i> @3djayaaluminium</p>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2026 3D Jaya Aluminium. All Rights Reserved.</div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keranjang Belanja - 3D Jaya Mebel Aluminium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@500;600;700&family=Radio+Canada:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Radio Canada', sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Radio Canada Big', sans-serif;
+  }
+  body {
+    background: #f8fafc;
+    color: #0d2b4e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 1. NAVBAR */
+  header {
+    background: #ffffff;
+    padding: 12px 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo-nav {
+    height: 42px;
+    object-fit: contain;
+  }
+  nav {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+  }
+  nav a {
+    text-decoration: none;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 400;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid transparent;
+  }
+  nav a:hover,
+  nav a.aktif {
+    color: #2662a8;
+    border-bottom: 1.5px solid #2662a8;
+  }
+  .kanan-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .ikon-aksi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ikon-aksi a {
+    color: #0f294a;
+    font-size: 17px;
+    text-decoration: none;
+  }
+  .profil a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .profil i {
+    font-size: 26px;
+    color: #0f294a;
+  }
+
+  /* 2. BANNER JUDUL */
+  .banner-keranjang {
+    background: #2662a8;
+    color: #ffffff;
+    padding: 26px 70px;
+  }
+  .banner-keranjang h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .banner-keranjang p {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* 3. KONTEN UTAMA KERANJANG */
+  .wadah-utama {
+    flex: 1;
+    max-width: 1220px;
+    width: 100%;
+    margin: 30px auto 45px;
+    padding: 0 70px;
+  }
+
+  .layout-keranjang {
+    display: grid;
+    grid-template-columns: 1.85fr 0.9fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* Tabel Item Keranjang */
+  .panel-keranjang {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+
+  .header-tabel {
+    display: grid;
+    grid-template-columns: 2.3fr 1fr 1fr 1.15fr;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #2662a8;
+  }
+  .header-tabel span:not(:first-child) {
+    text-align: center;
+  }
+
+  .item-keranjang {
+    display: grid;
+    grid-template-columns: 2.3fr 1fr 1fr 1.15fr;
+    gap: 12px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .item-keranjang:last-child {
+    border-bottom: none;
+    padding-bottom: 6px;
+  }
+
+  .info-produk {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .info-produk img {
+    width: 96px;
+    height: 66px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .detail-produk h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0d2b4e;
+    margin-bottom: 4px;
+  }
+  .detail-produk p {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.45;
+  }
+
+  .kolom-harga {
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #2662a8;
+  }
+
+  .kontrol-jumlah {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 3px 10px;
+    width: fit-content;
+    margin: 0 auto;
+    gap: 10px;
+    font-size: 13px;
+    color: #1e293b;
+  }
+  .kontrol-jumlah button {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 2px;
+  }
+  .kontrol-jumlah button:hover {
+    color: #2662a8;
+  }
+
+  .kolom-subtotal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2662a8;
+  }
+  .btn-hapus {
+    background: none;
+    border: none;
+    color: #475569;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .btn-hapus:hover {
+    color: #dc2626;
+  }
+
+  /* Panel Rincian Belanja */
+  .panel-ringkasan {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .judul-ringkasan {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #2662a8;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .baris-rincian {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 6px;
+    font-size: 13px;
+    color: #1e293b;
+    margin-bottom: 10px;
+  }
+  .garis-total {
+    border-top: 1px solid #e2e8f0;
+    margin: 16px 0 12px;
+    padding-top: 14px;
+    text-align: center;
+  }
+  .garis-total span {
+    display: block;
+    font-size: 13px;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+  .garis-total strong {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2662a8;
+  }
+  .btn-checkout {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px 16px;
+    background: #4778ad;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn-checkout:hover {
+    background: #2662a8;
+  }
+
+  /* 4. REKOMENDASI PRODUK */
+  .bagian-rekomendasi {
+    margin-top: 44px;
+  }
+  .rekomendasi-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .rekomendasi-atas h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0d2b4e;
+    border-left: 3.5px solid #2662a8;
+    padding-left: 10px;
+  }
+  .rekomendasi-atas a {
+    text-decoration: none;
+    color: #1e293b;
+    font-size: 13.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rekomendasi-atas a:hover {
+    color: #2662a8;
+  }
+
+  .grid-rekomendasi {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .kartu-produk {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kartu-produk img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .kartu-produk h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0d2b4e;
+    margin-bottom: 6px;
+  }
+  .kartu-produk p {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.45;
+    min-height: 40px;
+    margin-bottom: 14px;
+  }
+  .kartu-bawah {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2662a8;
+  }
+  .kartu-bawah a {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #2662a8;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 13px;
+  }
+  .kartu-bawah a:hover {
+    background: #1d4e87;
+  }
+
+  /* 5. FOOTER */
+  .footer {
+    background: #2662a8;
+    color: #ffffff;
+    width: 100%;
+  }
+  .footer-atas {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 25px;
+    padding: 35px 70px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  }
+  .f-kiri {
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .badge {
+    width: 60px;
+    height: 60px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 0 12px 0;
+    overflow: hidden;
+  }
+  .badge img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+  .f-kolom {
+    font-size: 13.5px;
+    line-height: 2.4;
+  }
+  .f-kolom p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .f-kolom i {
+    width: 24px;
+  }
+  .f-kolom a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .copyright {
+    text-align: center;
+    padding: 13px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 960px) {
+    header, .banner-keranjang, .wadah-utama, .footer-atas {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .layout-keranjang, .grid-rekomendasi, .footer-atas {
+      grid-template-columns: 1fr;
+    }
+    .header-tabel {
+      display: none;
+    }
+    .item-keranjang {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .kolom-harga, .kontrol-jumlah, .kolom-subtotal {
+      justify-content: flex-start;
+      text-align: left;
+      margin: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <a href="index.html">
+      <img src="logo 3d jaya.jpeg" alt="Logo 3D Jaya" class="logo-nav">
+    </a>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="kategori.html">Kategori</a>
+      <a href="index.html">Tentang</a>
+      <a href="index.html">Kontak</a>
+    </nav>
+    <div class="kanan-nav">
+      <div class="ikon-aksi">
+        <a href="PJBL2_keranjang.html" title="Keranjang Belanja"><i class="fa-solid fa-cart-shopping"></i></a>
+        <a href="#" title="Notifikasi"><i class="fa-solid fa-bell"></i></a>
+      </div>
+      <div class="profil">
+        <a href="login.html">
+          <i class="fa-solid fa-circle-user"></i>
+          <span>Profil</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER JUDUL -->
+  <section class="banner-keranjang">
+    <h1>Keranjang Belanja</h1>
+    <p>Periksa kembali produk yang anda pilih sebelum melanjutkan pembayaran.</p>
+  </section>
+
+  <!-- KONTEN UTAMA -->
+  <main class="wadah-utama">
+    <div class="layout-keranjang">
+
+      <!-- DAFTAR PRODUK DI KERANJANG -->
+      <div class="panel-keranjang">
+        <div class="header-tabel">
+          <span>Produk</span>
+          <span>Harga</span>
+          <span>Jumlah</span>
+          <span>Subtotal</span>
+        </div>
+
+        <div class="item-keranjang">
+          <div class="info-produk">
+            <img src="kitchenset2.jpeg" alt="Kitchen Set Aluminum">
+            <div class="detail-produk">
+              <h4>Kitchen Set Aluminum</h4>
+              <p>Ukuran: Custom<br>Warna: Abu Abu</p>
+            </div>
+          </div>
+          <div class="kolom-harga">Rp. xxx.xxx</div>
+          <div class="kontrol-jumlah">
+            <button type="button" aria-label="Kurangi jumlah">-</button>
+            <span>1</span>
+            <button type="button" aria-label="Tambah jumlah">+</button>
+          </div>
+          <div class="kolom-subtotal">
+            <span>Rp. xxx.xxx</span>
+            <button type="button" class="btn-hapus" title="Hapus produk"><i class="fa-regular fa-trash-can"></i></button>
+          </div>
+        </div>
+
+        <div class="item-keranjang">
+          <div class="info-produk">
+            <img src="lemariPakaian.jpeg" alt="Lemari Pakaian Aluminum">
+            <div class="detail-produk">
+              <h4>Lemari Pakaian Aluminum</h4>
+              <p>Ukuran: Custom<br>Warna: Cream</p>
+            </div>
+          </div>
+          <div class="kolom-harga">Rp. xxx.xxx</div>
+          <div class="kontrol-jumlah">
+            <button type="button" aria-label="Kurangi jumlah">-</button>
+            <span>1</span>
+            <button type="button" aria-label="Tambah jumlah">+</button>
+          </div>
+          <div class="kolom-subtotal">
+            <span>Rp. xxx.xxx</span>
+            <button type="button" class="btn-hapus" title="Hapus produk"><i class="fa-regular fa-trash-can"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RINCIAN BELANJA -->
+      <aside class="panel-ringkasan">
+        <div class="judul-ringkasan">
+          <i class="fa-solid fa-tag"></i>
+          <span>Rincian Belanja</span>
+        </div>
+        <div class="baris-rincian">
+          <span>Total Produk</span>
+          <span>: 2 Barang</span>
+        </div>
+        <div class="baris-rincian">
+          <span>Subtotal</span>
+          <span>: Rp. xxx.xxx</span>
+        </div>
+        <div class="baris-rincian">
+          <span>Ongkos Kirim</span>
+          <span>: Rp. xxx.xxx</span>
+        </div>
+
+        <div class="garis-total">
+          <span>Total Pembayaran</span>
+          <strong>Rp. xxx.xxx</strong>
+        </div>
+
+        <a href="PJBL2_checkout.html" class="btn-checkout">Checkout Sekarang</a>
+      </aside>
+
+    </div>
+
+    <!-- REKOMENDASI UNTUKMU -->
+    <section class="bagian-rekomendasi">
+      <div class="rekomendasi-atas">
+        <h3>Rekomendasi Untukmu</h3>
+        <a href="PJBL2_kategori.html">Lihat semua produk <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="grid-rekomendasi">
+        <div class="kartu-produk">
+          <div>
+            <img src="pintualmn.jpeg" alt="Pintu Aluminium">
+            <h4>Pintu Aluminium</h4>
+            <p>Aman, kuat, dan modern</p>
+          </div>
+          <div class="kartu-bawah">
+            <span>Rp. xxx.xxx</span>
+            <a href="PJBL2_detailProduk.html" title="Lihat Detail Produk"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="kartu-produk">
+          <div>
+            <img src="rak2.jpeg" alt="Rak Aluminium">
+            <h4>Rak Aluminium</h4>
+            <p>Desain minimalis, fungsional, dan elegan</p>
+          </div>
+          <div class="kartu-bawah">
+            <span>Rp. xxx.xxx</span>
+            <a href="PJBL2_detailProduk.html" title="Lihat Detail Produk"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="kartu-produk">
+          <div>
+            <img src="lemariPakaian.jpeg" alt="Lemari Pakaian Aluminium">
+            <h4>Lemari Pakaian Aluminium</h4>
+            <p>Desain minimalis, fungsional, dan elegan</p>
+          </div>
+          <div class="kartu-bawah">
+            <span>Rp. xxx.xxx</span>
+            <a href="PJBL2_detailProduk.html" title="Lihat Detail Produk"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-atas">
+      <div class="f-kiri">
+        <div class="badge">
+          <img src="logo 3d jaya.jpeg" alt="3D Jaya Aluminium">
+        </div>
+        <p>Menyediakan berbagai produk mebel aluminium berkualitas seperti lemari, kitchen set, pintu, dan produk custom sesuai kebutuhan pelanggan.</p>
+      </div>
+      <div class="f-kolom">
+        <p><i class="fa-solid fa-location-dot"></i> Malang, Jawa Timur</p>
+        <p><i class="fa-solid fa-phone"></i> +62 899-8154-842</p>
+        <p><i class="fa-regular fa-envelope"></i> <a href="mailto:info@3djayaaluminium.com">info@3djayaaluminium.com</a></p>
+      </div>
+      <div class="f-kolom">
+        <p><i class="fa-brands fa-instagram"></i> @3djayaaluminium</p>
+        <p><i class="fa-brands fa-tiktok"></i> @3djayaaluminium</p>
+        <p><i class="fa-brands fa-facebook-f"></i> @3djayaaluminium</p>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2026 3D Jaya Aluminium. All Rights Reserved.</div>
+  </footer>
+
+</body>
+</html>
