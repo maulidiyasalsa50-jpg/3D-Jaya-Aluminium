@@ -19,102 +19,105 @@
     flex-direction: column;
   }
 
-   /*  NAVBAR */
-/* Navbar */
-header {
-  background: #ffffff;
-  padding: 12px 70px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.logo-nav {
-  height: 42px;
-  object-fit: contain;
-}
-nav {
-  display: flex;
-  gap: 36px;
-  align-items: center;
-}
-nav a {
-  text-decoration: none;
-  color: #64748b;
-  font-size: 14px;
-  font-weight: 400;
-  padding-bottom: 3px;
-  border-bottom: 1.5px solid transparent;
-}
-nav a:hover,
-nav a.aktif {
-  color: #2662a8;
-  border-bottom: 1.5px solid #2662a8;
-}
-.profil a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: #1e293b;
-  font-size: 14px;
-  font-weight: 500;
-}
-.profil i {
-  font-size: 26px;
-  color: #0f294a;
-}
+  /* NAVBAR */
+  header {
+    background: #ffffff;
+    padding: 12px 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo-nav {
+    height: 42px;
+    object-fit: contain;
+  }
+  nav {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+  }
+  nav a {
+    text-decoration: none;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 400;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid transparent;
+  }
+  nav a:hover,
+  nav a.aktif {
+    color: #2662a8;
+    border-bottom: 1.5px solid #2662a8;
+  }
+  .profil a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .profil a:hover {
+    color: #2662a8;
+  }
+  .profil i {
+    font-size: 26px;
+    color: #0f294a;
+  }
 
-/* Banner / Header Custom (samakan dengan banner biru Katalog Produk) */
-.hero-custom {
-  background: #2662a8;
-  color: #ffffff;
-  text-align: center;
-  padding: 36px 20px;
-}
-.hero-custom h1 {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.hero-custom p {
-  font-size: 13.5px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.92);
-  max-width: 620px;
-  margin: 0 auto;
-  line-height: 1.5;
-}
+  /* BANNER / HEADER CUSTOM */
+  .hero-custom {
+    background: #2662a8;
+    color: #ffffff;
+    text-align: center;
+    padding: 36px 20px;
+  }
+  .hero-custom h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .hero-custom p {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
 
-/* Warna & ukuran teks form */
-.label-bagian,
-.grup-field label {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #1e293b;
-}
-.kotak-upload p {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #1e293b;
-}
-.kotak-upload span,
-.info-upload {
-  font-size: 12px;
-  font-weight: 400;
-  color: #64748b;
-}
-.grup-field input,
-.grup-field select,
-.grup-field textarea {
-  font-size: 13.5px;
-  font-weight: 400;
-  color: #1e293b;
-}
-.btn-kirim-custom {
-  font-size: 13.5px;
-  font-weight: 600;
-}
-  /* 3. KONTAINER UTAMA FORM CUSTOM */
+  /* WARNA & UKURAN TEKS FORM */
+  .label-bagian,
+  .grup-field label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+  .kotak-upload p {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+  .kotak-upload span,
+  .info-upload {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+  }
+  .grup-field input,
+  .grup-field select,
+  .grup-field textarea {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #1e293b;
+  }
+  .btn-kirim-custom {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  /* KONTAINER UTAMA FORM CUSTOM */
   .wadah-custom {
     flex: 1;
     max-width: 960px;
@@ -137,7 +140,7 @@ nav a.aktif {
     gap: 32px;
   }
 
-  /* Kotak Upload Gambar Referensi (Kiri) */
+  /* KOTAK UPLOAD GAMBAR REFERENSI (KIRI) */
   .label-bagian {
     font-size: 14px;
     font-weight: 700;
@@ -185,7 +188,7 @@ nav a.aktif {
     display: none;
   }
 
-  /* Preview Gambar yang Di-upload */
+  /* PREVIEW GAMBAR YANG DI-UPLOAD */
   #previewGambar {
     display: none;
     width: 100%;
@@ -203,7 +206,7 @@ nav a.aktif {
     line-height: 1.5;
   }
 
-  /* Input Spesifikasi (Kanan) */
+  /* INPUT SPESIFIKASI (KANAN) */
   .grup-field { margin-bottom: 16px; }
   .grup-field label {
     display: block;
@@ -254,7 +257,7 @@ nav a.aktif {
   }
   .btn-kirim-custom:hover { background: #1d4e87; }
 
-  /* 4. FOOTER (SAMA DENGAN HALAMAN LAIN) */
+  /* FOOTER */
   .footer { background: #2662a8; color: #fff; width: 100%; }
   .footer-atas {
     display: grid;
@@ -286,28 +289,32 @@ nav a.aktif {
 </head>
 <body>
 
-  <!-- 1. NAVBAR -->
- <header>
-  <a href="index.html">
-    <img src="logo 3d jaya.jpeg" alt="Logo 3D Jaya" class="logo-nav">
-  </a>
-  <nav>
-    <a href="index.html">Beranda</a>
-    <a href="kategori.html">Kategori</a>
-    <a href="index.html">Tentang</a>
-    <a href="index.html">Kontak</a>
-  </nav>
-  <div class="profil">
-    <a href="login.html">
-      <i class="fa-solid fa-circle-user"></i>
-      <span>Profil</span>
+  <!-- NAVBAR -->
+  <header>
+    <a href="index.html">
+      <img src="logo 3d jaya.jpeg" alt="Logo 3D Jaya" class="logo-nav">
     </a>
-  </div>
-</header>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="PJBL2_kategori.html" class="aktif">Kategori</a>
+      <a href="index.html">Tentang</a>
+      <a href="index.html">Kontak</a>
+    </nav>
+    <div class="profil">
+      <a href="PJBL2_profile.html">
+        <i class="fa-solid fa-circle-user"></i>
+        <span>Profil</span>
+      </a>
+    </div>
+  </header>
 
-  
+  <!-- BANNER CUSTOM -->
+  <section class="hero-custom">
+    <h1>Pesan Produk Custom</h1>
+    <p>Unggah gambar referensi atau sketsa desain dan lengkapi ukuran mebel aluminium sesuai kebutuhan ruangan Anda.</p>
+  </section>
 
-  <!-- 3. FORM UPLOAD REFERENSI & SPESIFIKASI -->
+  <!-- FORM UPLOAD REFERENSI & SPESIFIKASI -->
   <main class="wadah-custom">
     <div class="kartu-form">
       <form onsubmit="kirimPermintaan(event)">
@@ -315,13 +322,13 @@ nav a.aktif {
 
           <!-- Kolom Kiri: Upload Gambar Referensi -->
           <div>
-            <span class="label-bagian">1. Unggah Gambar Referensi *</span>
+            <span class="label-bagian">1. Unggah Gambar Referensi</span>
             <label for="inputGambar" class="kotak-upload" id="kotakUpload">
               <i class="fa-solid fa-cloud-arrow-up"></i>
               <p>Klik untuk pilih gambar referensi</p>
               <span>Format JPG, PNG, atau JPEG (Maks. 5MB)</span>
               <img id="previewGambar" alt="Preview Gambar Referensi">
-              <input type="file" id="inputGambar" accept="image/*" required onchange="tampilkanPreview(event)">
+              <input type="file" id="inputGambar" accept="image/*" onchange="tampilkanPreview(event)">
             </label>
             <p class="info-upload">
               *Anda bisa mengunggah foto desain dari internet, sketsa gambar tangan, atau foto sudut ruangan yang akan dipasang mebel.
@@ -376,7 +383,7 @@ nav a.aktif {
     </div>
   </main>
 
-  <!-- 4. FOOTER -->
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-atas">
       <div class="f-kiri">
@@ -411,7 +418,8 @@ nav a.aktif {
 
   function kirimPermintaan(event) {
     event.preventDefault();
-    alert('Terima kasih! Gambar referensi dan detail pesanan custom Anda telah diterima. Tim 3D Jaya Aluminium akan segera menghubungi Anda.');
+    alert('Terima kasih! Gambar referensi dan detail pesanan custom Anda telah diterima. Anda akan diarahkan ke halaman checkout.');
+    window.location.assign('PJBL2_checkout.html');
   }
 </script>
 </body>
