@@ -157,8 +157,6 @@
     color: #0d2b4e;
     margin-bottom: 3px;
   }
- 
-  
 
   .menu-sidebar {
     list-style: none;
@@ -321,6 +319,96 @@
     white-space: nowrap;
   }
 
+  /* POP-UP NOTIFIKASI */
+  .overlay-notif {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .overlay-notif.tampil {
+    display: flex;
+  }
+  .modal-notif {
+    background: #ffffff;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 14px;
+    padding: 20px 26px 26px;
+    box-shadow: 0 12px 30px rgba(13, 43, 78, 0.2);
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+  .header-notif {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .ikon-kiri-notif {
+    font-size: 20px;
+    color: #0d2b4e;
+  }
+  .header-notif h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0d2b4e;
+  }
+  .btn-tutup-notif {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #475569;
+    cursor: pointer;
+  }
+  .btn-tutup-notif:hover {
+    color: #0d2b4e;
+  }
+
+  .daftar-notif {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .item-notif {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #eff5fb;
+    border: 1px solid #94b0cf;
+    border-radius: 10px;
+    padding: 12px 20px;
+  }
+  .item-notif i {
+    font-size: 22px;
+    color: #0d2b4e;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .teks-notif h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0d2b4e;
+    margin-bottom: 2px;
+  }
+  .teks-notif p {
+    font-size: 12px;
+    color: #1e293b;
+    margin-bottom: 3px;
+  }
+  .teks-notif span {
+    font-size: 10.5px;
+    color: #475569;
+    display: block;
+  }
+
   /* 4. FOOTER */
   .footer {
     background: #2662a8;
@@ -410,10 +498,10 @@
     <div class="kanan-nav">
       <div class="ikon-aksi">
         <a href="PJBL2_keranjang.html" title="Keranjang Belanja"><i class="fa-solid fa-cart-shopping"></i></a>
-        <a href="PJBL2_notifikasi.html" title="Notifikasi"><i class="fa-solid fa-bell"></i></a>
+        <a href="#" title="Notifikasi" onclick="bukaNotif(event)"><i class="fa-solid fa-bell"></i></a>
       </div>
       <div class="profil">
-        <a href="PJBL2_profil.html">
+        <a href="PJBL2_profile.html">
           <i class="fa-solid fa-circle-user"></i>
           <span>Profil</span>
         </a>
@@ -503,7 +591,7 @@
           <img src="kitchenset2.jpeg" alt="Kitchen set">
           <div>
             <h4>Kitchen set</h4>
-            <span>Rp.xxx.xxx</span>
+            <span>Rp2.500.000</span>
           </div>
         </div>
         <span class="badge-status">Dikirim</span>
@@ -514,7 +602,7 @@
           <img src="lemariPakaian.jpeg" alt="Lemari Aluminium">
           <div>
             <h4>Lemari Aluminium</h4>
-            <span>Rp.xxx.xxx</span>
+            <span>Rp1.800.000</span>
           </div>
         </div>
         <span class="badge-status">Diproses</span>
@@ -525,7 +613,7 @@
           <img src="pintualmn.jpeg" alt="Pintu Aluminium">
           <div>
             <h4>Pintu Aluminium</h4>
-            <span>Rp.xxx.xxx</span>
+            <span>Rp900.000</span>
           </div>
         </div>
         <span class="badge-status">Dikirim</span>
@@ -555,6 +643,83 @@
     </div>
     <div class="copyright">&copy; 2026 3D Jaya Aluminium. All Rights Reserved.</div>
   </footer>
+
+  <!-- POP-UP NOTIFIKASI -->
+  <div class="overlay-notif" id="overlayNotif" onclick="tutupLuarNotif(event)">
+    <div class="modal-notif">
+      <div class="header-notif">
+        <i class="fa-regular fa-bell ikon-kiri-notif"></i>
+        <h3>Notifikasi</h3>
+        <button type="button" class="btn-tutup-notif" onclick="tutupNotif()" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="daftar-notif">
+        <div class="item-notif">
+          <i class="fa-solid fa-truck"></i>
+          <div class="teks-notif">
+            <h4>Pesanan Dikirim</h4>
+            <p>Pesanan Kitchen Set Aluminium sedang dikirim.</p>
+            <span>26 September 2026, 09.43</span>
+          </div>
+        </div>
+
+        <div class="item-notif">
+          <i class="fa-regular fa-circle-check"></i>
+          <div class="teks-notif">
+            <h4>Pesanan Selesai</h4>
+            <p>Pesanan Lemari Pakaian Aluminium telah selesai.</p>
+            <span>30 September 2026, 15.30</span>
+          </div>
+        </div>
+
+        <div class="item-notif">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <div class="teks-notif">
+            <h4>Pesanan Diproses</h4>
+            <p>Pesanan custom Anda sedang diproses oleh tim produksi.</p>
+            <span>26 Oktober 2026, 10.20</span>
+          </div>
+        </div>
+
+        <div class="item-notif">
+          <i class="fa-solid fa-bullhorn"></i>
+          <div class="teks-notif">
+            <h4>Informasi Produk</h4>
+            <p>Produk terbaru dari kami kini tersedia di katalog.</p>
+            <span>15 November 2026, 02.37</span>
+          </div>
+        </div>
+
+        <div class="item-notif">
+          <i class="fa-solid fa-certificate"></i>
+          <div class="teks-notif">
+            <h4>Promo Spesial</h4>
+            <p>Dapatkan diskon 10% untuk pemesanan custom bulan ini.</p>
+            <span>03 Desember 2026, 16.55</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function bukaNotif(event) {
+      event.preventDefault();
+      document.getElementById('overlayNotif').classList.add('tampil');
+    }
+
+    function tutupNotif() {
+      document.getElementById('overlayNotif').classList.remove('tampil');
+    }
+
+    function tutupLuarNotif(event) {
+      if (event.target.id === 'overlayNotif') {
+        tutupNotif();
+      }
+    }
+  </script>
 
 </body>
 </html>
